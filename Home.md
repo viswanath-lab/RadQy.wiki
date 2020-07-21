@@ -9,7 +9,7 @@
   * [Input](#Input)
 
 
-## Introduction
+## 1. Introduction
 Quality control (QC) is a basic step in the analysis of Magnetic Resonance Imaging (MRI) data through a machine learning standard pipeline. Individual datasets usually have too many imaging scans obtained from different centers and using a variety of scanner equipment.  A key aspect of utilizing these cohorts for reliable model development and optimization of computational imaging tools is to curate datasets with minimal to no artifacts; implying they are relatively homogeneous in appearance [1]. 
 
 Quantitative assessment of variations or artifacts known to exist in MRI data can also provide _a priori_ cues regarding the generalizability of computational imaging models to unseen datasets, by helping identify:
@@ -34,13 +34,13 @@ Efforts towards automated quality control of MRI datasets have led to the develo
 
 By considering all of the above-mentioned limitations, developing automatic QC tools in a machine learning-based procedure of MRI data is inevitable. There are different QC tools available in this regard, however, none of these tools are readily generalizable to MRIs of other body regions, or provide an interactive front-end that can be used to easily: (a) interrogate trends in per-site and per-scanner variations in a multi-site setting, (b) identify which specific image artifacts are present in which MRI scans in a data cohort, and (c) curate together cohorts of MRI datasets which are consistent and of sufficient image quality for computational model development. MRQy is a new open-source quality control tool for MR imaging data which has the above properties as well as others.
 
-## Properties
+## II. Properties
 MRQy builds on the Python-JavaScript framework and has been specialized for analyzing large-scale MRI cohorts through the following modules: (i) automatic foreground detection for any MR image from any body region, from which it will (ii) extract a series of imaging-specific metadata and quality measures generalized to work with any structural MR sequence, in order to (iii) compute representations that capture relevant MR image quality trends in a data cohort.
 
 These are presented within a specialized HTML5-based front-end which can be easily interrogated by the end-user to identify batch effects and imaging artifacts towards curation of MR imaging cohorts of acceptable quality for model development; as we will demonstrate using a representative large-scale MRI cohort from TCIA as well as an in-house rectal dataset.
 MRQy works in an unsupervised standalone setting run efficiently on a standard computer and has a modular design to allow for easy incorporation of additional algorithms and metrics as plugins in the future. The compatibility of MRQy with multi-organs makes it unique along with other similar tools. This feature increases the application of the tool to assess the individual as well as whole-body parts. MRQy can provide quantitative metrics for benchmarking the quality and consistency of MRI data.
 
-## Methods
+## III. Methods
 The major components of the MRQy tool are illustrated in Figure 2, which can be sub-divided into three specific modules: Input, Backend Processing, and Front-end Visualization. 
 
 <p align="center">
@@ -49,11 +49,11 @@ The major components of the MRQy tool are illustrated in Figure 2, which can be 
      <em>Figure 2. Schematic for overall MRQy workflow and major components. </em>
 </p>
 
-### Input 
+### III.A. Input 
 To ensure MRQy supported popular file formats for storing radiographic data (e.g. _.dcm_, _.nii_, _.mha_, and _.ima_), the packages _medpy_ and _pydicom_ libraries [7] were used. MRQy iteratively parses either a single directory input (containing files) or resources through a directory of directories, in order to read in the image volume as well as parse image metadata.
 
-### Backend Processing
-#### Foreground Detection
+### III.B. Backend Processing
+#### III.B.1 Foreground Detection
 As the MRI volume input to MRQy could be acquired from any body region, it is crucial to first identify the primary area within the volume from which quality measures are calculated. An in-house image processing algorithm was developed to efficiently and automatically extract and separate the background (outside the body) from the foreground (primary region of interest), as illustrated in Figure 3.
 
 
