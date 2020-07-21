@@ -2,12 +2,25 @@
 ## Introduction
 Quality control (QC) is a basic step in the analysis of Magnetic Resonance Imaging (MRI) data through a machine learning standard pipeline. Individual datasets usually have too many imaging scans obtained from different centers and using a variety of scanner equipment.  A key aspect of utilizing these cohorts for reliable model development and optimization of computational imaging tools is to curate datasets with minimal to no artifacts; implying they are relatively homogeneous in appearance [1]. 
 
-Quantitative assessment of variations or artifacts known to exist in MRI data~\cite{schlett2016quantitative} can also provide \textit{a priori} cues regarding the generalizability of computational imaging models to unseen datasets, by helping identify:
-\begin{packed_item}
-\item \textit{Site- and scanner-specific variations} which cause poor reproducibility of machine learning models between cohorts and sites\cite{glocker2019machine, wachinger2019quantifying}. Beyond just differences in image acquisition parameters such as echo and repetition times, there may also be systematic occurrences of technical variations (e.g. voxel
-resolution or fields-of-view) in subsets of a cohort i.e. \textit{batch effects}~\cite{leek2010tackling}. These are exemplified by distinctive variations in image and voxel dimensions both within as well as across 7 distinct sites within The Cancer Genome Atlas Glioblastoma Multiforme (TCGA-GBM) collection~\cite{tcia}; shown in Figure \ref{fig_fore_back}. 
-\item \textit{Presence of imaging artifacts} which adversely affect the relative quality of clinical MR imaging scans within a cohort and significantly degrade model performance~\cite{zwanenburg2020image}. Issues such as magnetic field inhomogeneity, aliasing, motion, ringing, or noise~\cite{erasmus2004short,Bushberg} can cause individual datasets to deviate significantly from the remainder of the cohort; and need to be identified and corrected prior to analysis~\cite{um2019impact,schwier2019repeatability}.
-\end{packed_item}
+Quantitative assessment of variations or artifacts known to exist in MRI data can also provide _a priori_ cues regarding the generalizability of computational imaging models to unseen datasets, by helping identify:
+
+* _Site- and scanner-specific variations_ which cause poor reproducibility of machine learning models between cohorts and sites. Beyond just differences in image acquisition parameters such as echo and repetition times, there may also be systematic occurrences of technical variations (e.g. voxel
+resolution or fields-of-view) in subsets of a cohort i.e. _batch effects_ [2]. These are exemplified by distinctive variations in image and voxel dimensions both within as well as across 7 distinct sites within The Cancer Genome Atlas Glioblastoma Multiforme (TCGA-GBM) collection [3]; shown in Figure 1. 
+
+* _Presence of imaging artifacts_ that adversely affect the relative quality of clinical MR imaging scans within a cohort and significantly degrade model performance. Issues such as magnetic field inhomogeneity, aliasing, motion, ringing, or noise can cause individual datasets to deviate significantly from the remainder of the cohort; and need to be identified and corrected prior to analysis.
+
+
+<p align="center">
+  <img width="860" height="500" src="https://user-images.githubusercontent.com/50635618/88064269-0d9a1e80-cb39-11ea-9048-76426bcd7de6.png">
+  <br>
+     <em>Figure 1. Variations in MRI scan metadata illustrating batch effects within the TCGA-GBM cohort across 133 post-contrast T1-weighted images curated from 7 different sites (in different colors) where each point corresponds to a unique subject. VRX, VRY, and VRZ correspond to voxel resolutions in-plane (x, y) and through-plane (z) respectively. ROWS and COLS represent in-plane scan size and the $NUM$ is the number of images in each volume. All information was directly extracted from DICOM metadata of each MRI dataset, as downloaded from TCIA. </em>
+</p>
+Evaluating variations and relative image quality between cohorts is thus critical to determine whether a radiomics or deep learning model that was trained on one cohort will perform reproducibly on a different cohort. While these issues may be identifiable via expert image quality assessment of individual MRI datasets, visual inspection is not very sensitive to subtle variations between MR images. 
+Subjective quality ratings are also not precise enough to rigorously curate MRI cohorts, due to inter-rater variability as well as the infeasibility of laboriously assessing the increasing volume of data in public repositories such as TCIA.
+This underscores the need for automated quality control tools for MRI scans that can work with minimal to no user intervention, in order to reliably curate artifact-free and congruent data cohorts for further computational analysis and model development.
+
+
+
 
 
 
@@ -16,5 +29,10 @@ resolution or fields-of-view) in subsets of a cohort i.e. \textit{batch effects}
 
 ## References
 [1] A. Basu, D. Warzel, A. Eftekhari, J. S. Kirby, J. Freymann, J. Knable, A. Sharma, and P. Jacobs, Call for Data Standardization:  Lessons Learned and Recommendations in an Imaging Study,  JCO Clinical Cancer Informatics, 1–11 (2019).
+
+[2] T.  Leek,  R.  B.  Scharpf,  H.  C.  Bravo,  D.  Simcha,  B.  Langmead,  W.  E.  Johnson, D. Geman, K. Baggerly, and R. A. Irizarry, Tackling the widespread and critical impact of batch effects in high-throughput data,  Nature Reviews Genetics, 733–739 (2010).
+
+[3] L. Scarpace, T. Mikkelsen, S. Cha, S. Rao, S. Tekchandani, D. Gutman, J. Saltz, B. Erickson, N. Pedano, A. Flanders, J. Barnholtz-Sloan, Q. Ostrom,
+  D. Barboriak, and L. Pierce, Radiology Data from The Cancer Genome Atlas Glioblastoma Multiforme [TCGA-GBM] collection, The Cancer Imaging Archive, http://doi.org/10.7937/K9/TCIA.2016.RNYFUYE9.
 
 
