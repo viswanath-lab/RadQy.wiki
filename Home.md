@@ -15,6 +15,7 @@ resolution or fields-of-view) in subsets of a cohort i.e. _batch effects_ [2]. T
   <br>
      <em>Figure 1. Variations in MRI scan metadata illustrating batch effects within the TCGA-GBM cohort across 133 post-contrast T1-weighted images curated from 7 different sites (in different colors) where each point corresponds to a unique subject. VRX, VRY, and VRZ correspond to voxel resolutions in-plane (x, y) and through-plane (z) respectively. ROWS and COLS represent in-plane scan size and the NUM is the number of images in each volume. All information was directly extracted from DICOM metadata of each MRI dataset, as downloaded from TCIA. </em>
 </p>
+
 Evaluating variations and relative image quality between cohorts is thus critical to determine whether a machine learning model that was trained on one cohort will perform reproducibly on a different cohort. While these issues may be identifiable via expert image quality assessment of individual MRI datasets, visual inspection is not very sensitive to subtle variations between MR images [4]. 
 Subjective quality ratings are also not precise enough to rigorously curate MRI cohorts, due to inter-rater variability as well as the infeasibility of laboriously assessing the increasing volume of data in public repositories such as TCIA.
 This underscores the need for automated quality control tools for MRI scans that can work with minimal to no user intervention, in order to reliably curate artifact-free and congruent data cohorts for further computational analysis and model development.
@@ -29,9 +30,14 @@ MRQy builds on the Python-JavaScript framework and has been specialized for anal
 These are presented within a specialized HTML5-based front-end which can be easily interrogated by the end-user to identify batch effects and imaging artifacts towards curation of MR imaging cohorts of acceptable quality for model development; as we will demonstrate using a representative large-scale MRI cohort from TCIA as well as an in-house rectal dataset.
 MRQy works in an unsupervised standalone setting run efficiently on a standard computer and has a modular design to allow for easy incorporation of additional algorithms and metrics as plugins in the future. The compatibility of MRQy with multi-organs makes it unique along with other similar tools. This feature increases the application of the tool to assess the individual as well as whole-body parts. MRQy can provide quantitative metrics for benchmarking the quality and consistency of MRI data.
 
+## Methods
+The major components of the MRQy tool are illustrated in Figure 2, which can be sub-divided into three specific modules: Input, Backend Processing, and Front-end Visualization. 
 
-
-
+<p align="center">
+  <img width="860" height="450" src="https://user-images.githubusercontent.com/50635618/88086388-4c3dd200-cb55-11ea-8008-e09d9851e140.PNG">
+  <br>
+     <em>Figure 2. Schematic for overall MRQy workflow and major components. </em>
+</p>
 
 
 
