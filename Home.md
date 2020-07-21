@@ -2,14 +2,15 @@
 
 
 # Table of Contents
-- [Introduction](#Introduction)
-- [Properties](#Properties)
-- [Methods](#Methods)
-- [Basic Information](#basic-information)
-  * [Input](#Input)
+- [I. Introduction](#Introduction)
+- [II. Properties](#Properties)
+- [III. Methods](#Methods)
+  * [III.A. Input](#Input)
+  * [III.B. Backend Processing](#BackendProcessing)
+    * [III.B.1. Foreground Detection](#ForegroundDetection)
 
 
-## 1. Introduction
+## I. Introduction
 Quality control (QC) is a basic step in the analysis of Magnetic Resonance Imaging (MRI) data through a machine learning standard pipeline. Individual datasets usually have too many imaging scans obtained from different centers and using a variety of scanner equipment.  A key aspect of utilizing these cohorts for reliable model development and optimization of computational imaging tools is to curate datasets with minimal to no artifacts; implying they are relatively homogeneous in appearance [1]. 
 
 Quantitative assessment of variations or artifacts known to exist in MRI data can also provide _a priori_ cues regarding the generalizability of computational imaging models to unseen datasets, by helping identify:
