@@ -21,7 +21,7 @@ This underscores the need for automated quality control tools for MRI scans that
 
 Efforts towards automated quality control of MRI datasets have led to the development of different Image Quality Metrics (IQMs) [5]. However, most studies evaluating IQMs (e.g. noise ratios, energy ratios, entropy values) have focused on supervised prediction of whether a brain MRI should be _accepted_ or _excluded_, as defined by experts [6].
 
-
+By considering all of the above-mentioned limitations, developing automatic QC tools in a machine learning-based procedure of MRI data is inevitable. There are different QC tools available in this regard, however, none of these tools are readily generalizable to MRIs of other body regions, or provide an interactive front-end that can be used to easily: (a) interrogate trends in per-site and per-scanner variations in a multi-site setting, (b) identify which specific image artifacts are present in which MRI scans in a data cohort, and (c) curate together cohorts of MRI datasets which are consistent and of sufficient image quality for computational model development. MRQy is a new open-source quality control tool for MR imaging data which has the above properties as well as others.
 
 
 
