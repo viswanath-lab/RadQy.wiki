@@ -34,7 +34,7 @@ MRQy works in an unsupervised standalone setting run efficiently on a standard c
 The major components of the MRQy tool are illustrated in Figure 2, which can be sub-divided into three specific modules: Input, Backend Processing, and Front-end Visualization. 
 
 <p align="center">
-  <img width="860" height="450" src="https://user-images.githubusercontent.com/50635618/88086388-4c3dd200-cb55-11ea-8008-e09d9851e140.PNG">
+  <img width="750" height="350" src="https://user-images.githubusercontent.com/50635618/88086388-4c3dd200-cb55-11ea-8008-e09d9851e140.PNG">
   <br>
      <em>Figure 2. Schematic for overall MRQy workflow and major components. </em>
 </p>
