@@ -39,7 +39,8 @@ The major components of the MRQy tool are illustrated in Figure 2, which can be 
      <em>Figure 2. Schematic for overall MRQy workflow and major components. </em>
 </p>
 
-
+### Input 
+To ensure MRQy supported popular file formats for storing radiographic data (e.g. _.dcm_, _.nii_, _.mha_, and _.ima_), the packages _medpy_ and _pydicom_ libraries [7] were used. MRQy iteratively parses either a single directory input (containing files) or resources through a directory of directories, in order to read in the image volume as well as parse image metadata.
 
 
 
@@ -78,4 +79,6 @@ The major components of the MRQy tool are illustrated in Figure 2, which can be 
 [5] O. Ieremeiev, V. Lukin, N. Ponomarenko, and K. Egiazarian, Robust linearized combined metrics of image visual quality, Electronic Imaging 2018, 260--1--260--6 (2018).
 
 [6] J. P. Woodard and M. P. Carley-Spencer, No-reference image quality metrics for structural MRI, Neuroinformatics 4, 243--262 (2006).
+
+[7] P. S. Foundation, The Python Package Index (PyPI), https://pypi.org/.
 
