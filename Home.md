@@ -52,6 +52,16 @@ The major components of the MRQy tool are illustrated in Figure 2, which can be 
 ### Input 
 To ensure MRQy supported popular file formats for storing radiographic data (e.g. _.dcm_, _.nii_, _.mha_, and _.ima_), the packages _medpy_ and _pydicom_ libraries [7] were used. MRQy iteratively parses either a single directory input (containing files) or resources through a directory of directories, in order to read in the image volume as well as parse image metadata.
 
+### Backend Processing
+#### Foreground Detection
+As the MRI volume input to MRQy could be acquired from any body region, it is crucial to first identify the primary area within the volume from which quality measures are calculated. An in-house image processing algorithm was developed to efficiently and automatically extract and separate the background (outside the body) from the foreground (primary region of interest), as illustrated in Figure 3.
+
+
+
+
+
+
+
 
 
 
