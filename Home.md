@@ -71,7 +71,7 @@ It is worth mentioning that, in the case of zoomed MRI acquisitions or acquisiti
 Moreover, the final stage of our foreground detection algorithm computes the convex hull of all objects in each image since we are looking at the whole body prat as the foreground region. This approach is also reasonable for scans with more than one connected component with the surrounding background. For example, all of the elements in an abdominal MRI scan analysis is usually maintained as the region of interest in terms of quality control. In the case of images with multiple connected components, the method can determine individual foreground objects as well (see Section {\ref{FAU}} for details). This option is useful in scans with separate elements without the surrounding background (e.g. axial slices over both legs).
 
 #### III.B.2 Information Extraction
-Two major types of information were extracted from each MRI volume, broadly categorized as _Metadata_ and _Measurements_ (summarized in a Table [here](https://github.com/ccipd/MRQy)). These were saved into a tab-separated file for further analysis.
+Two major types of information were extracted from each MRI volume, broadly categorized as _Metadata_ and _Measurements_ (summarized in a Table [here](https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png)). These were saved into a tab-separated file for further analysis.
 
 
 
