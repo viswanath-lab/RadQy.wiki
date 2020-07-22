@@ -187,7 +187,7 @@ Here we explain the real implementation of the MRQy and its QC results.
 ### Dataset Description
 TCGA-GBM is the largest available dataset of brain MRI data from the Cancer Imaging Archive (TCIA) [3] and comprises scans from n=259 subjects. This study was limited to subjects for whom a post-contrast T1-weighted images in the axial plane was available, resulting in a cohort of n=133 T1-POST MRI scans accrued from 7 different sites (also visualized in Figure 1). As these MRI scans were acquired under different environmental conditions and using different scanner equipment and imaging protocols, this cohort includes typical data variations and image artifacts that may be observed in a TCIA dataset. All 133 T1-POST studies were downloaded as DICOM files from [TCIA](https://public.cancerimagingarchive.net/nbia-search/). 
 
-For TCGA-GBM rather than the raw dataset, we used the processed version of the above-mentioned cases which were obtained from Bakas et al [9]. The processing pipeline was in the order of 1) re-orientation to the left-posterior-superior coordinate system, 2) co-registration to the T1w anatomical template of SRI24 Multi-Channel Normal Adult Human Brain Atlas via affine registration, 3) resampling to $1\ mm^3$ voxel resolution, 4) skull-stripping, 5) de-noising using a low-level image processing smoothing filter, and 6) N4ITK-bias correction. The processed images were saved in the NII file format per patient.
+For TCGA-GBM rather than the raw dataset, we used the processed version of the above-mentioned cases which were obtained from Bakas et al [9]. The processing pipeline was in the order of 1) re-orientation to the left-posterior-superior coordinate system, 2) co-registration to the T1w anatomical template of SRI24 Multi-Channel Normal Adult Human Brain Atlas via affine registration, 3) resampling to <img src="https://render.githubusercontent.com/render/math?math=1\ mm^3"> voxel resolution, 4) skull-stripping, 5) de-noising using a low-level image processing smoothing filter, and 6) N4ITK-bias correction. The processed images were saved in the NII file format per patient.
 
 ### Results
 Analysis via MRQy took  93.5 minutes to process all 133 datasets in the raw TCGA-GBM cohort (approximately 42 s/dataset) and 101.6 minutes (approximately 46 s/dataset) for processed data.
@@ -205,6 +205,10 @@ shows the presence of a distinct outlier (highlighted in orange + orange arrow, 
      <em>Figure 9. (a) MRQy front-end interface for interrogating TCGA-GBM cohort. (b) Outlier dataset identified on PC chart for the CJV measure found to exhibit shading artifact on (c) representative images, especially when compared to (d) a different dataset. (e) Scatter plot revealing presence of site-specific batch effects in this cohort. </em>
 </p>
 
+Afterward, the same experiment is applied to TCGA-GBM processed data. This experiment was evaluated the MRQy performance in showing how well the processing stage acts. For the current experiment, since the processing pipeline of all the scans in each dataset are the same, all the MRQy IQMs would be in the same range. So, the embedding of them in a 2D plotting space would be randomly clustered, as opposed to co-clustering related to raw data originates from different sites.
+In order to compare pre- and post-processing data we generate a figure to show both t-SNE and UMAP plots of the MRQy interface next to each other. 
+
+As can be seen in Figure {\ref{gbm_result}}(e) the UMAP plot of the IQMs for the pre-processed data reveal site differences while IQMs corresponding to the post-processed data (Figure {\ref{gbm_result}}(i)) are merged. In other words, the processing stage has functioned well as all the points in the embedding plots are blend together.
 
 
 
