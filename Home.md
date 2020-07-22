@@ -57,7 +57,11 @@ To ensure MRQy supported popular file formats for storing radiographic data (e.g
 #### III.B.1 Foreground Detection
 As the MRI volume input to MRQy could be acquired from any body region, it is crucial to first identify the primary area within the volume from which quality measures are calculated. An in-house image processing algorithm was developed to efficiently and automatically extract and separate the background (outside the body) from the foreground (primary region of interest), as illustrated in Figure 3.
 
-
+<p align="center">
+  <img width="750" height="350" src="https://user-images.githubusercontent.com/50635618/88126981-b29c1200-cba0-11ea-83a2-97d16b52ea54.PNG">
+  <br>
+     <em>Figure 2. Schematic of the foreground detection algorithm. </em>
+</p>
 
 
 
