@@ -139,7 +139,7 @@ t-SNE was implemented using the  _sklearn.manifold_ Python package [7] with defa
      <em>Figure 7. A snapshot of the Image section fron-end.</em>
 </p>
 
-
+These scatter plots are visualize based on the [Plotly](https://plotly.com/) popular framework. 
 
 
 
