@@ -127,6 +127,7 @@ This part displayed all the slices on the picked patient. By glancing the images
      <em>Figure 7. A snapshot of the Image section fron-end.</em>
 </p>
 
+#### Scatter Plots
 
 
 
