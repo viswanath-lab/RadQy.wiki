@@ -84,7 +84,13 @@ This list included statistical measures (e.g. range, variance, %CV) as well as s
 The interactive user-interface of MRQy was built as a locally hosted HTML5/Javascript (compatible with the most popular web browser (such as Google Chrome, Firefox, and Chromium) file specifically designed for real-time analytics, data filtering, and interactive visualization by the end-user. The goal was to allow end-users to easily investigate trends in site or scanner variations within an MRI cohort, as well as identify those scans that require additional processing due to the presence of artifacts. The MRQy interface splits into 3 major sections, all of which are inter-connected. Any individual section can also be disabled or re-enabled by the end-user to provide a fully customizable interface.
 
 #### III.C.1 Tables
-Extracted metadata and measures appear in separate tables within the interface. Each table has sortable columns to easily view outliers in numeric values. Any incomplete metadata values are displayed as "NA" (as well as being ignored in subsequent visualizations). Information can easily be copied out of the tables, which are also fully configurable including allowing for removal of specific subjects or specific columns.
+Extracted metadata and measures appear in separate tables within the interface. Each table has sortable columns to easily view outliers in numeric values. Any incomplete metadata values are displayed as "NA" (as well as being ignored in subsequent visualizations). Information can easily be copied out of the tables, which are also fully configurable including allowing for removal of specific subjects or specific columns. Figure 4 shows the MRQy both tables.
+<p align="center">
+  <img width="1100" height="380" src="https://user-images.githubusercontent.com/50635618/88188433-d8a7cd80-cc05-11ea-97bd-23115d177a55.PNG">
+  <br>
+     <em>Figure 4. A snapshot of both metadata and measures tables of the MRQy front-end. </em>
+</p>
+
 
 #### III.C.2 Charts
 
