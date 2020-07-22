@@ -12,8 +12,7 @@
   * [III.C. Front-end Visualization](#Front-endVisualization)
     * [III.C.1. Tables](#Tables)
     * [III.C.2. Charts](#Charts)
-    * [III.C.3. Scatter Plots](#ScatterPlots)
-    * [III.C.3. Computational Tools](#ComputationalTools)
+
 
 
 ## I. Introduction
