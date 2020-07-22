@@ -190,10 +190,16 @@ TCGA-GBM is the largest available dataset of brain MRI data from the Cancer Imag
 For TCGA-GBM rather than the raw dataset, we used the processed version of the above-mentioned cases which were obtained from Bakas et al [9]. The processing pipeline was in the order of 1) re-orientation to the left-posterior-superior coordinate system, 2) co-registration to the T1w anatomical template of SRI24 Multi-Channel Normal Adult Human Brain Atlas via affine registration, 3) resampling to $1\ mm^3$ voxel resolution, 4) skull-stripping, 5) de-noising using a low-level image processing smoothing filter, and 6) N4ITK-bias correction. The processed images were saved in the NII file format per patient.
 
 ### Results
-Analysis via MRQy took  93.5 minutes to process all 133 datasets in the raw TCGA-GBM cohort (approximatly 42 s/dataset) and 101.6 minutes (approximatly 46 s/dataset) for processed data.
-Quality control of the TCGA-GBM cohort via the MRQy front-end interface (Figure 9) revealed the following: 
+Analysis via MRQy took  93.5 minutes to process all 133 datasets in the raw TCGA-GBM cohort (approximately 42 s/dataset) and 101.6 minutes (approximately 46 s/dataset) for processed data.
+Quality control of the TCGA-GBM cohort via the MRQy front-end interface (Figure 9(a)) revealed the following: 
 
-* _Imaging artifact detection:_ The PC chart of the CJV measure (Figure \ref{gbm_result}(b), cohort mean CJV=$1.30\pm0.06$) shows the presence of a distinct outlier (highlighted in orange + orange arrow, CJV=1.64). Further visualizing representative images (Figure \ref{gbm_result}(c)) from this dataset depicts a distinct shading artifact compared to a different dataset from the cohort ((Figure \ref{gbm_result}(c), cyan arrow in PC chart, CJV=1.2). This is the specific image artifact that the CJV measure is designed to quantify~\cite{hui2010fast}, which indicates this dataset requires bias correction or intensity normalization prior to computational analysis.
+* _Imaging artifact detection:_ The PC chart of the CJV measure (Figure 9(b), cohort mean CJV=$1.30\pm0.06$) shows the presence of a distinct outlier (highlighted in orange + orange arrow, CJV=1.64). Further visualizing representative images (Figure 9(c)) from this dataset depicts a distinct shading artifact compared to a different dataset from the cohort ((Figure 9(c), cyan arrow in the PC chart, CJV=1.2). This is the specific image artifact that the CJV measure is designed to quantify, which indicates this dataset requires bias correction or intensity normalization prior to computational analysis.
+
+<p align="center">
+  <img width="1200" height="700" src="https://user-images.githubusercontent.com/50635618/88229637-137a2780-cc3f-11ea-990d-4f8c52bfda0c.png">
+  <br>
+     <em>Figure 9. (a) MRQy front-end interface for interrogating TCGA-GBM cohort. (b) Outlier dataset identified on PC chart for the CJV measure found to exhibit shading artifact on (c) representative images, especially when compared to (d) a different dataset. (e) Scatter plot revealing presence of site-specific batch effects in this cohort. </em>
+</p>
 
 
 
