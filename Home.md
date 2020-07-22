@@ -66,7 +66,7 @@ As the MRI volume input to MRQy could be acquired from any body region, it is cr
 <p align="center">
   <img width="730" height="300" src="https://user-images.githubusercontent.com/50635618/88126981-b29c1200-cba0-11ea-83a2-97d16b52ea54.PNG">
   <br>
-     <em>Figure 2. Schematic of the foreground detection algorithm. </em>
+     <em>Figure 3. Schematic of the foreground detection algorithm. </em>
 </p>
 
 Otsu thresholding is typically proposed as an efficient approach to quickly identify both these regions in an MRI volume, but common shadowing/shading artifacts that are present in MRI volumes are known to significantly affect its performance. In contrast, histogram equalization could help articulate details in the MRI volume even with shading or shadow artifacts but is known to also intensify the appearance of noise.
@@ -114,14 +114,18 @@ A single bar is plotted per MRI volume for a selected variable (either metadata 
 <p align="center">
   <img width="1100" height="230" src="https://user-images.githubusercontent.com/50635618/88197409-7607ff00-cc10-11ea-9de9-c2c283df2a91.PNG">
   <br>
-     <em>Figure 5. A snapshot of the Bar chart. By clicking on the Bar Chart button in Figure 5 this plot will be shown. The yellow highlighted bar corresponds to the selected subject in Figures 4 and 5.</em>
+     <em>Figure 6. A snapshot of the Bar chart. By clicking on the Bar Chart button in Figure 5 this plot will be shown. The yellow highlighted bar corresponds to the selected subject in Figures 4 and 5.</em>
 </p>
 
+* _Images:_
 
+This part displayed all the slices on the picked patient. By glancing the images in this section, the user has more ability to control the data quality (see Figure 7).
 
-
-
-
+<p align="center">
+  <img width="1100" height="230" src="https://user-images.githubusercontent.com/50635618/88197409-7607ff00-cc10-11ea-9de9-c2c283df2a91.PNG">
+  <br>
+     <em>Figure 7. A snapshot of the Bar chart. By clicking on the Bar Chart button in Figure 5 this plot will be shown. The yellow highlighted bar corresponds to the selected subject in Figures 4 and 5.</em>
+</p>
 
 
 
