@@ -122,7 +122,7 @@ A single bar is plotted per MRI volume for a selected variable (either metadata 
 This part displayed all the slices on the picked patient. By glancing the images in this section, the user has more ability to control the data quality (see Figure 7).
 
 <p align="center">
-  <img width="1100" height="175" src="https://user-images.githubusercontent.com/50635618/88200320-0136c400-cc14-11ea-8ce5-a705eb1ec65f.PNG">
+  <img width="1100" height="170" src="https://user-images.githubusercontent.com/50635618/88200320-0136c400-cc14-11ea-8ce5-a705eb1ec65f.PNG">
   <br>
      <em>Figure 7. A snapshot of the Image section fron-end.</em>
 </p>
@@ -132,16 +132,12 @@ This part displayed all the slices on the picked patient. By glancing the images
 To examine how the MRI volumes in a cohort relate to one another as well as to examine site- or scanner-specific trends, 2 different "embedding" were computed based on the t-SNE and UMAP algorithms within the Python backend.
 Both these algorithms take as input all 23 measures for each patient and output a 2-dimensional embedding space (visualized as a scatter plot) where similarities between patients are preserved. While t-SNE yields a relatively robust representation of overall cohort structure, UMAP additionally provides a topological data structure that has been shown to be more accurate than t-SNE in some settings.
 t-SNE was implemented using the  _sklearn.manifold_ Python package [7] with default parameters (e.g. _n_components = 2, perplexity = 30, random_state = 0_), while UMAP utilized the _umap-learn_ Python package [7] in the backend with default parameters (_n_components = 1, n_neighbors= 15, min_dist= 0.1, metric = `euclidean'_). Representative t-SNE and UMAP plots are visualized in Figure 8.
-
+These scatter plots are visualize based on the [Plotly](https://plotly.com/) popular framework. Each panel has basic plot control functions (see Figure 8 zoomed red boxes).
 <p align="center">
-  <img width="900" height="350" src="https://user-images.githubusercontent.com/50635618/88202318-b5d1e500-cc16-11ea-86aa-de90500e5ba5.PNG">
+  <img width="900" height="350" src="https://user-images.githubusercontent.com/50635618/88205381-ad7ba900-cc1a-11ea-825f-ad873b27b249.png">
   <br>
-     <em>Figure 7. A snapshot of the Image section fron-end.</em>
+     <em>Figure 8. Scatter plots and control tools. Higligted nodes corespond to the selected patient.</em>
 </p>
-
-These scatter plots are visualize based on the [Plotly](https://plotly.com/) popular framework. 
-
-
 
 
 
