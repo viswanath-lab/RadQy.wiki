@@ -8,6 +8,12 @@
   * [III.A. Input](#Input)
   * [III.B. Backend Processing](#BackendProcessing)
     * [III.B.1. Foreground Detection](#ForegroundDetection)
+    * [III.B.2.  Information Extraction](#InformationExtraction)
+  * [III.C. Front-end Visualization](#Front-endVisualization)
+    * [III.C.1. Tables](#Tables)
+    * [III.C.2. Charts](#Charts)
+    * [III.C.3. Scatter Plots](#ScatterPlots)
+    * [III.C.3. Computational Tools](#ComputationalTools)
 
 
 ## I. Introduction
@@ -93,7 +99,8 @@ Extracted metadata and measures appear in separate tables within the interface. 
 
 
 #### III.C.2 Charts
-
+* _Parallel Coordinate (PC):_
+This is a multivariate visualization tool that has been shown to be effective for understanding trends within multi-variate datasets. For each MRI volume, a polyline is plotted (i.e. an unbroken line segment) which connected vertices of patient measurements on the parallel axes; i.e the vertex position on each axis corresponds to the value of the point for that specific metadata field or measure. The PC chart offered a visual approach to check variations in each measure as they related to the rest of the cohort as well as aided in the identification of outliers. If all the patients were consistent in all the measures, a series of straight lines would be plotted across all of the axes. A sample PCP is shown in Figure 5.
 
 
 
