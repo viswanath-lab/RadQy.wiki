@@ -2,9 +2,9 @@
 
 
 # Table of Contents
-- [I. Introduction](#Introduction)
+- [Introduction](#Introduction)
 - [II. Properties](#Properties)
-- [III. Methods](#Methods)
+- [Methods](#Methods)
   * [III.A. Input](#Input)
   * [III.B. Backend Processing](#BackendProcessing)
     * [III.B.1. Foreground Detection](#ForegroundDetection)
@@ -12,7 +12,8 @@
   * [III.C. Front-end Visualization](#Front-endVisualization)
     * [III.C.1. Tables](#Tables)
     * [III.C.2. Charts](#Charts)
-
+    * [III.C.3. Scatter Plots](#ScatterPlots)
+    * [III.C.3. Computational Tools](#ComputationalTools)
 
 
 ## I. Introduction
