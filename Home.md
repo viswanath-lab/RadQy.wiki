@@ -13,8 +13,8 @@
     * [Tables](#Tables)
     * [Charts](#Charts)
     * [Scatter Plots](#Scatter-Plots)
-    * [Computational Tools](#ComputationalTools)
-
+  * [Computational Tools](#Computational-Tools)
+- [References](#References)
 
 ## Introduction
 Quality control (QC) is a basic step in the analysis of Magnetic Resonance Imaging (MRI) data through a machine learning standard pipeline. Individual datasets usually have too many imaging scans obtained from different centers and using a variety of scanner equipment.  A key aspect of utilizing these cohorts for reliable model development and optimization of computational imaging tools is to curate datasets with minimal to no artifacts; implying they are relatively homogeneous in appearance [1]. 
@@ -131,7 +131,7 @@ This part displayed all the slices on the picked patient. By glancing the images
 
 To examine how the MRI volumes in a cohort relate to one another as well as to examine site- or scanner-specific trends, 2 different "embedding" were computed based on the t-SNE and UMAP algorithms within the Python backend.
 Both these algorithms take as input all 23 measures for each patient and output a 2-dimensional embedding space (visualized as a scatter plot) where similarities between patients are preserved. While t-SNE yields a relatively robust representation of overall cohort structure, UMAP additionally provides a topological data structure that has been shown to be more accurate than t-SNE in some settings.
-t-SNE was implemented using the  _sklearn.manifold_ Python package [7] with default parameters (e.g. _n_components = 2, perplexity = 30, random_state = 0_), while UMAP utilized the _umap-learn_ Python package [7] in the backend with default parameters (_n_components = 1, n_neighbors= 15, min_dist= 0.1, metric = `euclidean'_). Representative t-SNE and UMAP plots are visualized in Figure 8.
+t-SNE was implemented using the  _sklearn.manifold_ Python package [7] with default parameters (e.g. _n_components = 2, perplexity = 30, random_state = 0_), while UMAP utilized the _umap-learn_ Python package [7] in the backend with default parameters (_n_components = 1, n_neighbors= 15, min_dist= 0.1, metric = "euclidean"_). Representative t-SNE and UMAP plots are visualized in Figure 8.
 These scatter plots are visualize based on the [Plotly](https://plotly.com/) popular framework. Each panel has basic plot control functions (see Figure 8 zoomed red boxes).
 <p align="center">
   <img width="900" height="350" src="https://user-images.githubusercontent.com/50635618/88205381-ad7ba900-cc1a-11ea-825f-ad873b27b249.png">
@@ -139,8 +139,10 @@ These scatter plots are visualize based on the [Plotly](https://plotly.com/) pop
      <em>Figure 8. Scatter plots and control tools. Higligted nodes corespond to the selected patient.</em>
 </p>
 
-
-
+### Computational Tools
+MRQy has been made publicly accessible as an open-source project through GitHub ([https://github.com/ccipd/MRQy](https://github.com/ccipd/MRQy)), and can be downloaded as well as contributed to freely by any end-user.
+For our analysis, Python 3.7.4 was used for backend processing and Google Chrome 80.0.3987.149 for interacting with the front-end on a PC with Intel(R) Core(TM) i7 CPU 930 (3.60 GHz) and 32 GB RAM on a 64 bit Windows 10 operating system.
+Specific package dependencies for MRQy have included in the GitHub documentation [page](https://github.com/ccipd/MRQy).
 
 
 
