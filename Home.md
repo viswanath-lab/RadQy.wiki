@@ -63,7 +63,12 @@ As the MRI volume input to MRQy could be acquired from any body region, it is cr
      <em>Figure 2. Schematic of the foreground detection algorithm. </em>
 </p>
 
+Otsu thresholding is typically proposed as an efficient approach to quickly identify both these regions in an MRI volume, but common shadowing/shading artifacts that are present in MRI volumes are known to significantly affect its performance. In contrast, histogram equalization could help articulate details in the MRI volume even with shading or shadow artifacts but is known to also intensify the appearance of noise.
+In order to take advantage of both methods simultaneously, a weighted combination of the original MRI volume and its histogram equalized version was used as an input to Otsu thresholding. The weights were defined automatically to ensure a completely unsupervised method. A convex hull operation was then used to enclose the foreground based on the mask output from Otsu thresholding. These steps were implemented using the _scikit-image_ python package [8]. 
 
+It is worth mentioning that, in the case of zoomed MRI acquisitions or acquisitions with sufficient phase oversampling, the proposed foreground detection algorithm works fine. Because the algorithm is designed based on the intensity values of each image not the body parts/organ location. In such cases, the portions of the objects from the image peripheral regions still will be contributed to the foreground mask.
+
+Moreover, the final stage of our foreground detection algorithm computes the convex hull of all objects in each image since we are looking at the whole body prat as the foreground region. This approach is also reasonable for scans with more than one connected component with the surrounding background. For example, all of the elements in an abdominal MRI scan analysis is usually maintained as the region of interest in terms of quality control. In the case of images with multiple connected components, the method can determine individual foreground objects as well (see Section {\ref{FAU}} for details). This option is useful in scans with separate elements without the surrounding background (e.g. axial slices over both legs).
 
 
 
@@ -106,4 +111,6 @@ As the MRI volume input to MRQy could be acquired from any body region, it is cr
 [6] J. P. Woodard and M. P. Carley-Spencer, No-reference image quality metrics for structural MRI, Neuroinformatics 4, 243--262 (2006).
 
 [7] P. S. Foundation, The Python Package Index (PyPI), https://pypi.org/.
+
+[8] S. van der Walt, J. L. Schonberger, J. Nunez-Iglesias, F.  Boulogne, J. D. Warner, N. Yager, E. Gouillart, T. Yu, and the scikit-image contributors, scikit-image: image processing in Python, PeerJ 2, e453 (2014).
 
