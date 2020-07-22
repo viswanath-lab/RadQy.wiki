@@ -129,10 +129,15 @@ This part displayed all the slices on the picked patient. By glancing the images
 
 #### Scatter Plots
 
+To examine how the MRI volumes in a cohort relate to one another as well as to examine site- or scanner-specific trends, 2 different "embedding" were computed based on the t-SNE and UMAP algorithms within the Python backend.
+Both these algorithms take as input all 23 measures for each patient and output a 2-dimensional embedding space (visualized as a scatter plot) where similarities between patients are preserved. While t-SNE yields a relatively robust representation of overall cohort structure, UMAP additionally provides a topological data structure that has been shown to be more accurate than t-SNE in some settings.
+t-SNE was implemented using the  _sklearn.manifold_ Python package [7] with default parameters (e.g. _n_components = 2, perplexity = 30, random_state = 0_), while UMAP utilized the _umap-learn_ Python package [7] in the backend with default parameters (_n_components = 1, n_neighbors= 15, min_dist= 0.1, metric = `euclidean'_). Representative t-SNE and UMAP plots are visualized in Figure 8.
 
-
-
-
+<p align="center">
+  <img width="900" height="350" src="https://user-images.githubusercontent.com/50635618/88202318-b5d1e500-cc16-11ea-86aa-de90500e5ba5.PNG">
+  <br>
+     <em>Figure 7. A snapshot of the Image section fron-end.</em>
+</p>
 
 
 
