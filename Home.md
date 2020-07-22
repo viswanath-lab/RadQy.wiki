@@ -2,21 +2,21 @@
 
 
 # Table of Contents
-- [I_Introduction](#I_Introduction)
-- [II_Properties](#II_Properties)
-- [III_Methods](#III_Methods)
-  * [III.A._Input](#Input)
-  * [III.B._Backend Processing](#BackendProcessing)
-    * [III.B.1._Foreground Detection](#ForegroundDetection)
-    * [III.B.2._Information Extraction](#InformationExtraction)
-  * [III.C._Front-end Visualization](#Front-endVisualization)
-    * [III.C.1._Tables](#Tables)
-    * [III.C.2._Charts](#Charts)
-    * [III.C.3._Scatter Plots](#ScatterPlots)
-    * [III.C.3._Computational Tools](#ComputationalTools)
+- [Introduction](#Introduction)
+- [Properties](#Properties)
+- [Methods](#Methods)
+  * [Input](#Input)
+  * [Backend Processing](#BackendProcessing)
+    * [Foreground Detection](#ForegroundDetection)
+    * [Information Extraction](#InformationExtraction)
+  * [Front-end Visualization](#Front-endVisualization)
+    * [Tables](#Tables)
+    * [Charts](#Charts)
+    * [Scatter Plots](#ScatterPlots)
+    * [Computational Tools](#ComputationalTools)
 
 
-## I_Introduction
+## Introduction
 Quality control (QC) is a basic step in the analysis of Magnetic Resonance Imaging (MRI) data through a machine learning standard pipeline. Individual datasets usually have too many imaging scans obtained from different centers and using a variety of scanner equipment.  A key aspect of utilizing these cohorts for reliable model development and optimization of computational imaging tools is to curate datasets with minimal to no artifacts; implying they are relatively homogeneous in appearance [1]. 
 
 Quantitative assessment of variations or artifacts known to exist in MRI data can also provide _a priori_ cues regarding the generalizability of computational imaging models to unseen datasets, by helping identify:
@@ -41,13 +41,13 @@ Efforts towards automated quality control of MRI datasets have led to the develo
 
 By considering all of the above-mentioned limitations, developing automatic QC tools in a machine learning-based procedure of MRI data is inevitable. There are different QC tools available in this regard, however, none of these tools are readily generalizable to MRIs of other body regions, or provide an interactive front-end that can be used to easily: (a) interrogate trends in per-site and per-scanner variations in a multi-site setting, (b) identify which specific image artifacts are present in which MRI scans in a data cohort, and (c) curate together cohorts of MRI datasets which are consistent and of sufficient image quality for computational model development. MRQy is a new open-source quality control tool for MR imaging data which has the above properties as well as others.
 
-## II_Properties
+## Properties
 MRQy builds on the Python-JavaScript framework and has been specialized for analyzing large-scale MRI cohorts through the following modules: (i) automatic foreground detection for any MR image from any body region, from which it will (ii) extract a series of imaging-specific metadata and quality measures generalized to work with any structural MR sequence, in order to (iii) compute representations that capture relevant MR image quality trends in a data cohort.
 
 These are presented within a specialized HTML5-based front-end which can be easily interrogated by the end-user to identify batch effects and imaging artifacts towards curation of MR imaging cohorts of acceptable quality for model development; as we will demonstrate using a representative large-scale MRI cohort from TCIA as well as an in-house rectal dataset.
 MRQy works in an unsupervised standalone setting run efficiently on a standard computer and has a modular design to allow for easy incorporation of additional algorithms and metrics as plugins in the future. The compatibility of MRQy with multi-organs makes it unique along with other similar tools. This feature increases the application of the tool to assess the individual as well as whole-body parts. MRQy can provide quantitative metrics for benchmarking the quality and consistency of MRI data.
 
-## III_Methods
+## Methods
 The major components of the MRQy tool are illustrated in Figure 2, which can be sub-divided into three specific modules: Input, Backend Processing, and Front-end Visualization. 
 
 <p align="center">
@@ -56,11 +56,11 @@ The major components of the MRQy tool are illustrated in Figure 2, which can be 
      <em>Figure 2. Schematic for overall MRQy workflow and major components. </em>
 </p>
 
-### III.A._Input 
+### Input
 To ensure MRQy supported popular file formats for storing radiographic data (e.g. _.dcm_, _.nii_, _.mha_, and _.ima_), the packages _medpy_ and _pydicom_ libraries [7] were used. MRQy iteratively parses either a single directory input (containing files) or resources through a directory of directories, in order to read in the image volume as well as parse image metadata.
 
-### III.B._Backend Processing
-#### III.B.1 Foreground Detection
+### Backend Processing
+#### Foreground Detection
 As the MRI volume input to MRQy could be acquired from any body region, it is crucial to first identify the primary area within the volume from which quality measures are calculated. An in-house image processing algorithm was developed to efficiently and automatically extract and separate the background (outside the body) from the foreground (primary region of interest), as illustrated in Figure 3.
 
 <p align="center">
@@ -76,7 +76,7 @@ It is worth mentioning that, in the case of zoomed MRI acquisitions or acquisiti
 
 Moreover, the final stage of our foreground detection algorithm computes the convex hull of all objects in each image since we are looking at the whole body prat as the foreground region. This approach is also reasonable for scans with more than one connected component with the surrounding background. For example, all of the elements in an abdominal MRI scan analysis is usually maintained as the region of interest in terms of quality control. In the case of images with multiple connected components, the method can determine individual foreground objects as well (see Section {\ref{FAU}} for details). This option is useful in scans with separate elements without the surrounding background (e.g. axial slices over both legs).
 
-#### III.B.2_Information Extraction
+#### Information Extraction
 Two major types of information were extracted from each MRI volume, broadly categorized as _Metadata_ and _Measurements_ (summarized in a Table [here](https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png)). These were saved into a tab-separated file for further analysis.
 
 * _Metadata:_
@@ -86,10 +86,10 @@ This information was directly extracted from file headers, such as voxel resolut
 These were selected from a survey of the medical imaging literature for detecting specific artifacts in MRI scans. 
 This list included statistical measures (e.g. range, variance, %CV) as well as second-order statistics and filter-based measures (e.g. contrast per pixel (CPP), entropy focus criterion (EFC), signal-to-noise ratios of different regions). [Table](https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png) (number 13-23) summarizes the measures extracted by MRQy, their mathematical formulation, and what type of artifact they were each intended to quantify.
 
-### III.C._Front-end Visualization
+### Front-end Visualization
 The interactive user-interface of MRQy was built as a locally hosted HTML5/Javascript (compatible with the most popular web browser (such as Google Chrome, Firefox, and Chromium) file specifically designed for real-time analytics, data filtering, and interactive visualization by the end-user. The goal was to allow end-users to easily investigate trends in site or scanner variations within an MRI cohort, as well as identify those scans that require additional processing due to the presence of artifacts. The MRQy interface splits into 3 major sections, all of which are inter-connected. Any individual section can also be disabled or re-enabled by the end-user to provide a fully customizable interface.
 
-#### III.C.1_Tables
+#### Tables
 Extracted metadata and measures appear in separate tables within the interface. Each table has sortable columns to easily view outliers in numeric values. Any incomplete metadata values are displayed as "NA" (as well as being ignored in subsequent visualizations). Information can easily be copied out of the tables, which are also fully configurable including allowing for removal of specific subjects or specific columns. Figure 4 shows the MRQy both tables.
 <p align="center">
   <img width="1100" height="370" src="https://user-images.githubusercontent.com/50635618/88188433-d8a7cd80-cc05-11ea-97bd-23115d177a55.PNG">
@@ -98,7 +98,7 @@ Extracted metadata and measures appear in separate tables within the interface. 
 </p>
 
 
-#### III.C.2_Charts
+#### Charts
 * _Parallel Coordinate (PC):_
 This is a multivariate visualization tool that has been shown to be effective for understanding trends within multi-variate datasets. For each MRI volume, a polyline is plotted (i.e. an unbroken line segment) which connected vertices of patient measurements on the parallel axes; i.e the vertex position on each axis corresponds to the value of the point for that specific metadata field or measure. The PC chart offered a visual approach to check variations in each measure as they related to the rest of the cohort as well as aided in the identification of outliers. If all the patients were consistent in all the measures, a series of straight lines would be plotted across all of the axes. A sample PCP is shown in Figure 5.
 
