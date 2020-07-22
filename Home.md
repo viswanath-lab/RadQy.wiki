@@ -92,9 +92,9 @@ The interactive user-interface of MRQy was built as a locally hosted HTML5/Javas
 #### Tables
 Extracted metadata and measures appear in separate tables within the interface. Each table has sortable columns to easily view outliers in numeric values. Any incomplete metadata values are displayed as "NA" (as well as being ignored in subsequent visualizations). Information can easily be copied out of the tables, which are also fully configurable including allowing for removal of specific subjects or specific columns. Figure 4 shows the MRQy both tables.
 <p align="center">
-  <img width="1100" height="370" src="https://user-images.githubusercontent.com/50635618/88188433-d8a7cd80-cc05-11ea-97bd-23115d177a55.PNG">
+  <img width="1100" height="370" src="https://user-images.githubusercontent.com/50635618/88191985-02fb8a00-cc0a-11ea-8156-fe541da06915.PNG">
   <br>
-     <em>Figure 4. A snapshot of both metadata and measures tables of the MRQy front-end. </em>
+     <em>Figure 4. A snapshot of both metadata and measures tables of the MRQy front-end. The selected row related to the patient ID TCGA-76-6663 is highlighted.  </em>
 </p>
 
 
@@ -102,9 +102,20 @@ Extracted metadata and measures appear in separate tables within the interface. 
 * _Parallel Coordinate (PC):_
 This is a multivariate visualization tool that has been shown to be effective for understanding trends within multi-variate datasets. For each MRI volume, a polyline is plotted (i.e. an unbroken line segment) which connected vertices of patient measurements on the parallel axes; i.e the vertex position on each axis corresponds to the value of the point for that specific metadata field or measure. The PC chart offered a visual approach to check variations in each measure as they related to the rest of the cohort as well as aided in the identification of outliers. If all the patients were consistent in all the measures, a series of straight lines would be plotted across all of the axes. A sample PCP is shown in Figure 5.
 
+<p align="center">
+  <img width="1100" height="230" src="https://user-images.githubusercontent.com/50635618/88192322-64bbf400-cc0a-11ea-922b-93a7f0d2cfe7.PNG">
+  <br>
+     <em>Figure 5. A snapshot of the PC chart. The yellow highlighted line corresponds to the selected row in Figure 4.</em>
+</p>
 
+* _Bar:_
+A single bar is plotted per MRI volume for a selected variable (either metadata or measures). This provides an alternative approach to evaluating individual variables, where outliers would be markedly taller or shorter than the remainder of the cohort. A sample bar chart is shown in Figure 6.
 
-
+<p align="center">
+  <img width="1100" height="230" src="https://user-images.githubusercontent.com/50635618/88197409-7607ff00-cc10-11ea-9de9-c2c283df2a91.PNG">
+  <br>
+     <em>Figure 5. A snapshot of the Bar chart. By clicking on the Bar Chart button in Figure 5 this plot will be shown. The yellow highlighted bar corresponds to the selected subject in Figures 4 and 5.</em>
+</p>
 
 
 
