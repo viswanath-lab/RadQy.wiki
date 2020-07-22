@@ -16,6 +16,9 @@
   * [Computational Tools](#Computational-Tools)
 - [Format and Usage](#Format-and-Usage)
 - [User-Specified Settings](#User-Specified-Settings)
+- [An Example of Quality Control Through MRQy](#An-Example-of-Quality-Control-Through-MRQy)
+  * [Dataset Description](#Dataset-Description)
+  * [Results](#Results)
 - [References](#References)
 
 ## Introduction
@@ -173,15 +176,21 @@ As designed, additional tag fields or private metadata can also be pulled on eac
 python QC.py output_folder_name "input directory” -t "tags .txt address”
 ```
 
-In addition, user can supply a configuration for foreground detection algorithm.  By using the following command, the tool computes the foreground region for each image objects separately:
+In addition, the user can supply a configuration for the foreground detection algorithm.  By using the following command, the tool computes the foreground region for each image objects separately:
 ```
 python QC.py output_folder_name "input directory” -c "True”
 ```
 The default value for the -c flag is _False_ in which the whole body part is considered as the foreground mask.
 
+## An Example of Quality Control Through MRQy
+Here we explain the real implementation of the MRQy and its QC results. 
+### Dataset Description
+TCGA-GBM is the largest available dataset of brain MRI data from the Cancer Imaging Archive (TCIA) [3] and comprises scans from n=259 subjects. This study was limited to subjects for whom a post-contrast T1-weighted images in the axial plane was available, resulting in a cohort of n=133 T1-POST MRI scans accrued from 7 different sites (also visualized in Figure 1). As these MRI scans were acquired under different environmental conditions and using different scanner equipment and imaging protocols, this cohort includes typical data variations and image artifacts that may be observed in a TCIA dataset. All 133 T1-POST studies were downloaded as DICOM files from [TCIA](https://public.cancerimagingarchive.net/nbia-search/). 
+
+For TCGA-GBM rather than the raw dataset, we used the processed version of the above-mentioned cases which were obtained from Bakas et al [9]. The processing pipeline was in the order of 1) re-orientation to the left-posterior-superior coordinate system, 2) co-registration to the T1w anatomical template of SRI24 Multi-Channel Normal Adult Human Brain Atlas via affine registration, 3) resampling to $1\ mm^3$ voxel resolution, 4) skull-stripping, 5) de-noising using a low-level image processing smoothing filter, and 6) N4ITK-bias correction. The processed images were saved in the NII file format per patient.
 
 
-
+### Results
 
 
 
@@ -204,3 +213,4 @@ The default value for the -c flag is _False_ in which the whole body part is con
 
 [8] S. van der Walt, J. L. Schonberger, J. Nunez-Iglesias, F.  Boulogne, J. D. Warner, N. Yager, E. Gouillart, T. Yu, and the scikit-image contributors, scikit-image: image processing in Python, PeerJ 2, e453 (2014).
 
+[9] S. Bakas, H. Akbari, A. Sotiras, M. Bilello, M. Rozycki, J. S. Kirby, J. B. Freymann, K. Farahani, and C. Davatzikos, Advancing the cancer genome atlas glioma MRI collections with expert segmentation labels and radiomic features, Scientific data 4, 170117 (2017).
