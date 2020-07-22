@@ -122,10 +122,23 @@ A single bar is plotted per MRI volume for a selected variable (either metadata 
 This part displayed all the slices on the picked patient. By glancing the images in this section, the user has more ability to control the data quality (see Figure 7).
 
 <p align="center">
-  <img width="1100" height="230" src="https://user-images.githubusercontent.com/50635618/88197409-7607ff00-cc10-11ea-9de9-c2c283df2a91.PNG">
+  <img width="1100" height="175" src="https://user-images.githubusercontent.com/50635618/88200320-0136c400-cc14-11ea-8ce5-a705eb1ec65f.PNG">
   <br>
-     <em>Figure 7. A snapshot of the Bar chart. By clicking on the Bar Chart button in Figure 5 this plot will be shown. The yellow highlighted bar corresponds to the selected subject in Figures 4 and 5.</em>
+     <em>Figure 7. A snapshot of the Image section fron-end.</em>
 </p>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
