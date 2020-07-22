@@ -73,6 +73,17 @@ Moreover, the final stage of our foreground detection algorithm computes the con
 #### III.B.2 Information Extraction
 Two major types of information were extracted from each MRI volume, broadly categorized as _Metadata_ and _Measurements_ (summarized in a Table [here](https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png)). These were saved into a tab-separated file for further analysis.
 
+* Metadata:
+This information was directly extracted from file headers, such as voxel resolution or MRI volume dimensions (summarized in [Table](https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png), number 1-10). 
+
+* Measurements:
+These were selected from a survey of the medical imaging literature for detecting specific artifacts in MRI scans. 
+This list included statistical measures (e.g. range, variance, %CV) as well as second-order statistics and filter-based measures (e.g. contrast per pixel (CPP), entropy focus criterion (EFC), signal-to-noise ratios of different regions). [Table](https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png) (number 13-23) summarizes the measures extracted by MRQy, their mathematical formulation, and what type of artifact they were each intended to quantify.
+
+
+
+
+
 
 
 
