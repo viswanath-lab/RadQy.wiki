@@ -15,6 +15,7 @@
     * [Scatter Plots](#Scatter-Plots)
   * [Computational Tools](#Computational-Tools)
 - [Format and Usage](#Format-and-Usage)
+- [User-Specified Settings](#User-Specified-Settings)
 - [References](#References)
 
 ## Introduction
@@ -163,9 +164,9 @@ Further interrogation of cohort variations and artifact trends may be done readi
 * Using sorting arrows available on each table column to re-order measures and examine numeric trends. Users can further annotate rows or remove non-informative patients.
 * As the different interface components are synchronized, if a patient row is highlighted in either Table, a corresponding highlight appears on a line within the PC chart, on a bar in the bar chart, as well as shading the patient-specific bubble in the embedding plots. Thumbnail images for this patient volume are shown in the interface. 
 * Using the PC and bar charts to directly compare a specific measure across all the subject scans. This can help quickly determine which of the metadata or measures are consistent across the entire cohort as well as identify outliers. The PC chart can also be used to evaluate positive or negative relationships between different measures and thus determine the trade-off in processing for specific artifacts. 
-* Using embedding plots (t-SNE and UMAP) to track specific site- or scanner-specific trends within the cohort. By visualizing the 2D space into which the entire cohort has been mapped, any clusters that can be identified typically correspond to site- and scanner-specific variations. The overall distribution of points in space also provide an indication of the variability within the entire cohort. 
+* Using embedding plots (t-SNE and UMAP) to track specific site- or scanner-specific trends within the cohort. By visualizing the 2D space into which the entire cohort has been mapped, any clusters that can be identified typically correspond to site- and scanner-specific variations. The overall distribution of points in space also provides an indication of the variability within the entire cohort. 
 
-
+## User-Specified Settings
 
 
 
