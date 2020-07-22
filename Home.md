@@ -167,7 +167,17 @@ Further interrogation of cohort variations and artifact trends may be done readi
 * Using embedding plots (t-SNE and UMAP) to track specific site- or scanner-specific trends within the cohort. By visualizing the 2D space into which the entire cohort has been mapped, any clusters that can be identified typically correspond to site- and scanner-specific variations. The overall distribution of points in space also provides an indication of the variability within the entire cohort. 
 
 ## User-Specified Settings
+MRQy extracts basic metadata that provides general information from the input data. For example, for a _.dcm _file input, the metadata contains 10 standard tags as shown in [Table](https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png).
+As designed, additional tag fields or private metadata can also be pulled on each scan. The user easily saves the desire metadata names in a _.txt_ file and calls the command 
+```
+python QC.py output_folder_name "input directory” -t "tags .txt address”
+```
 
+In addition, user can supply a configuration for foreground detection algorithm.  By using the following command, the tool computes the foreground region for each image objects separately:
+```
+python QC.py output_folder_name "input directory” -c "True”
+```
+The default value for the -c flag is _False_ in which the whole body part is considered as the foreground mask.
 
 
 
