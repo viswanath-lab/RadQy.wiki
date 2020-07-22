@@ -206,7 +206,15 @@ shows the presence of a distinct outlier (highlighted in orange + orange arrow, 
 </p>
 
 Afterward, the same experiment is applied to TCGA-GBM processed data. This experiment was evaluated the MRQy performance in showing how well the processing stage acts. For the current experiment, since the processing pipeline of all the scans in each dataset are the same, all the MRQy IQMs would be in the same range. So, the embedding of them in a 2D plotting space would be randomly clustered, as opposed to co-clustering related to raw data originates from different sites.
-In order to compare pre- and post-processing data we generate a figure to show both t-SNE and UMAP plots of the MRQy interface next to each other. 
+
+In order to compare pre- and post-processing data we generated a figure to show both t-SNE and UMAP plots of the MRQy interface next to each other (see figure 10). 
+
+<p align="center">
+  <img width="1200" height="650" src="https://user-images.githubusercontent.com/50635618/88237918-598ab780-cc4e-11ea-8ad4-518b25d4e3b2.png">
+  <br>
+     <em>Figure 10. </em>
+</p>
+
 
 As can be seen in Figure {\ref{gbm_result}}(e) the UMAP plot of the IQMs for the pre-processed data reveal site differences while IQMs corresponding to the post-processed data (Figure {\ref{gbm_result}}(i)) are merged. In other words, the processing stage has functioned well as all the points in the embedding plots are blend together.
 
