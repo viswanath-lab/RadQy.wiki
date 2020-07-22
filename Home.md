@@ -6,13 +6,13 @@
 - [Properties](#Properties)
 - [Methods](#Methods)
   * [Input](#Input)
-  * [Backend Processing](#BackendProcessing)
-    * [Foreground Detection](#ForegroundDetection)
-    * [Information Extraction](#InformationExtraction)
-  * [Front-end Visualization](#Front-endVisualization)
+  * [Backend Processing](#Backend-Processing)
+    * [Foreground Detection](#Foreground-Detection)
+    * [Information Extraction](#Information-Extraction)
+  * [Front-end Visualization](#Front-end-Visualization)
     * [Tables](#Tables)
     * [Charts](#Charts)
-    * [Scatter Plots](#ScatterPlots)
+    * [Scatter Plots](#Scatter-Plots)
     * [Computational Tools](#ComputationalTools)
 
 
