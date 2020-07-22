@@ -193,10 +193,14 @@ For TCGA-GBM rather than the raw dataset, we used the processed version of the a
 Analysis via MRQy took  93.5 minutes to process all 133 datasets in the raw TCGA-GBM cohort (approximately 42 s/dataset) and 101.6 minutes (approximately 46 s/dataset) for processed data.
 Quality control of the TCGA-GBM cohort via the MRQy front-end interface (Figure 9(a)) revealed the following: 
 
-* _Imaging artifact detection:_ The PC chart of the CJV measure (Figure 9(b), cohort mean CJV=$1.30\pm0.06$) shows the presence of a distinct outlier (highlighted in orange + orange arrow, CJV=1.64). Further visualizing representative images (Figure 9(c)) from this dataset depicts a distinct shading artifact compared to a different dataset from the cohort ((Figure 9(c), cyan arrow in the PC chart, CJV=1.2). This is the specific image artifact that the CJV measure is designed to quantify, which indicates this dataset requires bias correction or intensity normalization prior to computational analysis.
+* _Imaging artifact detection:_ The PC chart of the <img src="https://render.githubusercontent.com/render/math?math=CJV"> measure (Figure 9(b), cohort mean <img src="https://render.githubusercontent.com/render/math?math=CJV= 1.30\pm0.06">)
+shows the presence of a distinct outlier (highlighted in orange + orange arrow, <img src="https://render.githubusercontent.com/render/math?math=CJV= 1.64">). Further visualizing representative images (Figure 9(c)) from this dataset depicts a distinct shading artifact compared to a different dataset from the cohort (Figure 9(c), cyan arrow in the PC chart, <img src="https://render.githubusercontent.com/render/math?math=CJV= 1.2">). This is the specific image artifact that the <img src="https://render.githubusercontent.com/render/math?math=CJV"> measure is designed to quantify, which indicates this dataset requires bias correction or intensity normalization prior to computational analysis.
+
+* _Batch effect detection:_ Significant site-specific variations are seen to be present in the embedding scatter plot overlaid with different colored symbols for each site ((Figure 9(e)). Each of the 7 sites appears as a distinct cluster, suggesting batch effects that need to be corrected prior to model development. The accuracy of identifying these batch effects was additionally validated via a clustering experiment (see [MRQy paper](https://arxiv.org/abs/2004.04871) for details)
+
 
 <p align="center">
-  <img width="1200" height="700" src="https://user-images.githubusercontent.com/50635618/88229637-137a2780-cc3f-11ea-990d-4f8c52bfda0c.png">
+  <img width="1200" height="650" src="https://user-images.githubusercontent.com/50635618/88229637-137a2780-cc3f-11ea-990d-4f8c52bfda0c.png">
   <br>
      <em>Figure 9. (a) MRQy front-end interface for interrogating TCGA-GBM cohort. (b) Outlier dataset identified on PC chart for the CJV measure found to exhibit shading artifact on (c) representative images, especially when compared to (d) a different dataset. (e) Scatter plot revealing presence of site-specific batch effects in this cohort. </em>
 </p>
