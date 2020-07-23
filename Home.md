@@ -80,7 +80,7 @@ In order to take advantage of both methods simultaneously, a weighted combinatio
 
 It is worth mentioning that, in the case of zoomed MRI acquisitions or acquisitions with sufficient phase oversampling, the proposed foreground detection algorithm works fine. Because the algorithm is designed based on the intensity values of each image not the body parts/organ location. In such cases, the portions of the objects from the image peripheral regions still will be contributed to the foreground mask.
 
-Moreover, the final stage of our foreground detection algorithm computes the convex hull of all objects in each image since we are looking at the whole body prat as the foreground region. This approach is also reasonable for scans with more than one connected component with the surrounding background. For example, all of the elements in an abdominal MRI scan analysis is usually maintained as the region of interest in terms of quality control. In the case of images with multiple connected components, the method can determine individual foreground objects as well (see Section {\ref{FAU}} for details). This option is useful in scans with separate elements without the surrounding background (e.g. axial slices over both legs).
+Moreover, the final stage of our foreground detection algorithm computes the convex hull of all objects in each image since we are looking at the whole body prat as the foreground region. This approach is also reasonable for scans with more than one connected component with the surrounding background. For example, all of the elements in an abdominal MRI scan analysis is usually maintained as the region of interest in terms of quality control. In the case of images with multiple connected components, the method can determine individual foreground objects as well (see Section Format and Usage for details). This option is useful in scans with separate elements without the surrounding background (e.g. axial slices over both legs).
 
 #### Information Extraction
 Two major types of information were extracted from each MRI volume, broadly categorized as _Metadata_ and _Measurements_ (summarized in a Table [here](https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png)). These were saved into a tab-separated file for further analysis.
@@ -153,7 +153,7 @@ Specific package dependencies for MRQy have included in the GitHub documentation
 ## Format and Usage
 After the installation of all the prerequisite Python packages (specified in the installation instructions), MRQy can be run on a directory containing files for a given cohort via the command: 
 ```
-python QC.py output_folder_name "input directory address” 
+python QC.py output_folder_name "input directory address" 
 ```
 No additional configuration files need to be specified. This results in the following steps being executed:
 
@@ -174,12 +174,12 @@ Further interrogation of cohort variations and artifact trends may be done readi
 MRQy extracts basic metadata that provides general information from the input data. For example, for a _.dcm _file input, the metadata contains 10 standard tags as shown in [Table](https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png).
 As designed, additional tag fields or private metadata can also be pulled on each scan. The user easily saves the desire metadata names in a _.txt_ file and calls the command 
 ```
-python QC.py output_folder_name "input directory” -t "tags .txt address”
+python QC.py output_folder_name "input directory" -t "tags .txt address"
 ```
 
 In addition, the user can supply a configuration for the foreground detection algorithm.  By using the following command, the tool computes the foreground region for each image objects separately:
 ```
-python QC.py output_folder_name "input directory” -c "True”
+python QC.py output_folder_name "input directory" -c "True"
 ```
 The default value for the -c flag is _False_ in which the whole body part is considered as the foreground mask.
 
