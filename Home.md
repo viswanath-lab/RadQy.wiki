@@ -125,7 +125,7 @@ A single bar is plotted per MRI volume for a selected variable (either metadata 
 
 * _Images:_
 
-This part displayed all the slices on the picked patient. By glancing the images in this section, the user has more ability to control the data quality (see Figure 7).
+This part displayes all the slices on the picked patient. By glancing the images in this section, the user has more ability to control the data quality (see Figure 7).
 
 <p align="center">
   <img width="1100" height="170" src="https://user-images.githubusercontent.com/50635618/88200320-0136c400-cc14-11ea-8ce5-a705eb1ec65f.PNG">
