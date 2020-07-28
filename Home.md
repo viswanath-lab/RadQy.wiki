@@ -180,23 +180,6 @@ In order to compare pre- and post-processing data we generated a figure to show 
 </p>
 
 As can be seen in Figure 10 the UMAP plot of the IQMs for the pre-processed data reveal site differences while IQMs corresponding to the post-processed data are merged. In other words, the processing stage has functioned well as all the points in the embedding plots are blend together.
-
-## Final Notes
-
-We have presented a technical overview of a novel open-source quality control tool for MR imaging data; called MRQy.
-Using cohorts from 2 different body regions (brain MRIs from TCIA, in-house rectal MRIs), we demonstrated that MRQy can quantify and evaluate (a) site- or scanner-specific variations within an MRI cohort, as well as (b) imaging artifacts that compromise relative image quality of MRI datasets; which require further correction. 
-
-Quality control of MR imaging has long been a topic of active research, but a majority of the resulting tools have been specifically developed for brain MRIs in order to identify acceptable scans via supervised learning (based on subjective expert quality ratings).
-
-By contrast, MRQy represents a unique solution for quality control of MRI datasets that has been designed to work with scans of any body region while running in an efficient and unsupervised fashion. Unlike existing approaches for MRI quality control, MRQy also includes a specialized interactive front-end which can help quickly identify what relative imaging artifacts and batch effects are present in a cohort. 
-While the current work has been limited to demonstrating detection of 2 specific artifacts (shading, noise) via MRQy, we believe this approach will generalize to other artifacts due to the extensive list of extracted quality measures that have been previously validated for this purpose [10].
-
-The recent focus on the reproducibility of radiomics and deep learning across sites implies a need to interrogate cohort differences which can cause models trained on one site to fail to generalize on another. 
-To enable this, we have released the results of our QC analysis of MRI studies from the TCGA-GBM collection which could help researchers in addressing these questions for a popular multi-site cohort from TCIA.
-We envision using MRQy as a pre-analytic step in any computational imaging pipeline to determine (a) what site- or scanner-specific variations need to be accounted for to accurately characterize "true" biological differences, as well as (b) which corrections should be applied to curate datasets of acceptable relative quality (i.e. minimal or no outliers); prior to model development or validation.
-
-
-
 ## References
 [1] A. Basu, D. Warzel, A. Eftekhari, J. S. Kirby, J. Freymann, J. Knable, A. Sharma, and P. Jacobs, Call for Data Standardization:  Lessons Learned and Recommendations in an Imaging Study,  JCO Clinical Cancer Informatics, 1–11 (2019).
 
