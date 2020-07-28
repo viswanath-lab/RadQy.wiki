@@ -13,13 +13,11 @@
     * [Tables](#Tables)
     * [Charts](#Charts)
     * [Scatter Plots](#Scatter-Plots)
-  * [Computational Tools](#Computational-Tools)
 - [Format and Usage](#Format-and-Usage)
 - [User-Specified Settings](#User-Specified-Settings)
 - [An Example of Quality Control Through MRQy](#An-Example-of-Quality-Control-Through-MRQy)
   * [Dataset Description](#Dataset-Description)
   * [Results](#Results)
-- [Final Notes](#Final-Notes)
 - [References](#References)
 
 ## Introduction
