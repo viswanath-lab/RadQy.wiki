@@ -48,20 +48,7 @@ To ensure MRQy supported popular file formats for storing radiographic data (e.g
 
 ### Backend Processing
 #### Foreground Detection
-As the MRI volume input to MRQy could be acquired from any body region, it is crucial to first identify the primary area within the volume from which quality measures are calculated. An in-house image processing algorithm was developed to efficiently and automatically extract and separate the background (outside the body) from the foreground (primary region of interest), as illustrated in Figure 3.
-
-<p align="center">
-  <img width="730" height="300" src="https://user-images.githubusercontent.com/50635618/88126981-b29c1200-cba0-11ea-83a2-97d16b52ea54.PNG">
-  <br>
-     <em>Figure 3. Schematic of the foreground detection algorithm. </em>
-</p>
-
-Otsu thresholding is typically proposed as an efficient approach to quickly identify both these regions in an MRI volume, but common shadowing/shading artifacts that are present in MRI volumes are known to significantly affect its performance. In contrast, histogram equalization could help articulate details in the MRI volume even with shading or shadow artifacts but is known to also intensify the appearance of noise.
-In order to take advantage of both methods simultaneously, a weighted combination of the original MRI volume and its histogram equalized version was used as an input to Otsu thresholding. The weights were defined automatically to ensure a completely unsupervised method. A convex hull operation was then used to enclose the foreground based on the mask output from Otsu thresholding. These steps were implemented using the _scikit-image_ python package [8]. 
-
-It is worth mentioning that, in the case of zoomed MRI acquisitions or acquisitions with sufficient phase oversampling, the proposed foreground detection algorithm works fine. Because the algorithm is designed based on the intensity values of each image not the body parts/organ location. In such cases, the portions of the objects from the image peripheral regions still will be contributed to the foreground mask.
-
-Moreover, the final stage of our foreground detection algorithm computes the convex hull of all objects in each image since we are looking at the whole body prat as the foreground region. This approach is also reasonable for scans with more than one connected component with the surrounding background. For example, all of the elements in an abdominal MRI scan analysis is usually maintained as the region of interest in terms of quality control. In the case of images with multiple connected components, the method can determine individual foreground objects as well (see Section Format and Usage for details). This option is useful in scans with separate elements without the surrounding background (e.g. axial slices over both legs).
+As the MRI volume input to MRQy could be acquired from any body region, it is crucial to first identify the primary area within the volume from which quality measures are calculated. An in-house image processing algorithm was developed to efficiently and automatically extract and separate the background (outside the body) from the foreground (primary region of interest).
 
 #### Information Extraction
 Two major types of information were extracted from each MRI volume, broadly categorized as _Metadata_ and _Measurements_ (summarized in a Table [here](https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png)). These were saved into a tab-separated file for further analysis.
