@@ -23,34 +23,15 @@
 - [References](#References)
 
 ## Introduction
-Quality control (QC) is a basic step in the analysis of Magnetic Resonance Imaging (MRI) data through a machine learning standard pipeline. Individual datasets usually have too many imaging scans obtained from different centers and using a variety of scanner equipment.  A key aspect of utilizing these cohorts for reliable model development and optimization of computational imaging tools is to curate datasets with minimal to no artifacts; implying they are relatively homogeneous in appearance [1]. 
+Quality control (QC) is a basic step in the analysis of Magnetic Resonance Imaging (MRI) data through a machine learning standard pipeline. Individual datasets usually have too many imaging scans obtained from different centers and using a variety of scanner equipment.  A key aspect of utilizing these cohorts for reliable model development and optimization of computational imaging tools is to curate datasets with minimal to no artifacts; implying they are relatively homogeneous in appearance [1]. Evaluating variations and relative image quality between cohorts is thus critical to determine whether a machine learning model that was trained on one cohort will perform reproducibly on a different cohort. 
 
-Quantitative assessment of variations or artifacts known to exist in MRI data can also provide _a priori_ cues regarding the generalizability of computational imaging models to unseen datasets, by helping identify:
-
-* _Site- and scanner-specific variations_ which cause poor reproducibility of machine learning models between cohorts and sites. Beyond just differences in image acquisition parameters such as echo and repetition times, there may also be systematic occurrences of technical variations (e.g. voxel
-resolution or fields-of-view) in subsets of a cohort i.e. _batch effects_ [2]. These are exemplified by distinctive variations in image and voxel dimensions both within as well as across 7 distinct sites within The Cancer Genome Atlas Glioblastoma Multiforme (TCGA-GBM) collection [3]; shown in Figure 1. 
-
-* _Presence of imaging artifacts_ that adversely affect the relative quality of clinical MR imaging scans within a cohort and significantly degrade model performance. Issues such as magnetic field inhomogeneity, aliasing, motion, ringing, or noise can cause individual datasets to deviate significantly from the remainder of the cohort; and need to be identified and corrected prior to analysis.
-
-
-<p align="center">
-  <img width="860" height="500" src="https://user-images.githubusercontent.com/50635618/88064269-0d9a1e80-cb39-11ea-9048-76426bcd7de6.png">
-  <br>
-     <em>Figure 1. Variations in MRI scan metadata illustrating batch effects within the TCGA-GBM cohort across 133 post-contrast T1-weighted images curated from 7 different sites (in different colors) where each point corresponds to a unique subject. VRX, VRY, and VRZ correspond to voxel resolutions in-plane (x, y) and through-plane (z) respectively. ROWS and COLS represent in-plane scan size and the NUM is the number of images in each volume. All information was directly extracted from DICOM metadata of each MRI dataset, as downloaded from TCIA. </em>
-</p>
-
-Evaluating variations and relative image quality between cohorts is thus critical to determine whether a machine learning model that was trained on one cohort will perform reproducibly on a different cohort. While these issues may be identifiable via expert image quality assessment of individual MRI datasets, visual inspection is not very sensitive to subtle variations between MR images [4]. 
-Subjective quality ratings are also not precise enough to rigorously curate MRI cohorts, due to inter-rater variability as well as the infeasibility of laboriously assessing the increasing volume of data in public repositories such as TCIA.
-This underscores the need for automated quality control tools for MRI scans that can work with minimal to no user intervention, in order to reliably curate artifact-free and congruent data cohorts for further computational analysis and model development.
-
-Efforts towards automated quality control of MRI datasets have led to the development of different Image Quality Metrics (IQMs) [5]. However, most studies evaluating IQMs (e.g. noise ratios, energy ratios, entropy values) have focused on supervised prediction of whether a brain MRI should be _accepted_ or _excluded_, as defined by experts [6].
-
-By considering all of the above-mentioned limitations, developing automatic QC tools in a machine learning-based procedure of MRI data is inevitable. There are different QC tools available in this regard, however, none of these tools are readily generalizable to MRIs of other body regions, or provide an interactive front-end that can be used to easily: (a) interrogate trends in per-site and per-scanner variations in a multi-site setting, (b) identify which specific image artifacts are present in which MRI scans in a data cohort, and (c) curate together cohorts of MRI datasets which are consistent and of sufficient image quality for computational model development. MRQy is a new open-source quality control tool for MR imaging data which has the above properties as well as others.
+This wiki describes the usage of MRQy, a new open-source quality control tool for MR imaging data.
 
 ## Properties
 MRQy builds on the Python-JavaScript framework and has been specialized for analyzing large-scale MRI cohorts through the following modules: (i) automatic foreground detection for any MR image from any body region, from which it will (ii) extract a series of imaging-specific metadata and quality measures generalized to work with any structural MR sequence, in order to (iii) compute representations that capture relevant MR image quality trends in a data cohort.
 
 These are presented within a specialized HTML5-based front-end which can be easily interrogated by the end-user to identify batch effects and imaging artifacts towards curation of MR imaging cohorts of acceptable quality for model development; as we will demonstrate using a representative large-scale MRI cohort from TCIA as well as an in-house rectal dataset.
+
 MRQy works in an unsupervised standalone setting run efficiently on a standard computer and has a modular design to allow for easy incorporation of additional algorithms and metrics as plugins in the future. The compatibility of MRQy with multi-organs makes it unique along with other similar tools. This feature increases the application of the tool to assess the individual as well as whole-body parts. MRQy can provide quantitative metrics for benchmarking the quality and consistency of MRI data.
 
 ## Methods
