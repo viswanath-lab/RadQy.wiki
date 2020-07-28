@@ -1,3 +1,9 @@
+# Table of Contents
+- [Input](#Input)
+- [Backend Processing](#Backend-Processing)
+- [Front-end Visualization](#Front-End-Visualization)
+
+
 The major components of the MRQy tool are illustrated in Figure 2, which can be sub-divided into three specific modules: Input, Backend Processing, and Front-end Visualization. 
 
 <p align="center">
