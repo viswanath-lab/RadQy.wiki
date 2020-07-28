@@ -7,6 +7,7 @@
   * [Tables](#Tables)
   * [Charts](#Charts)
   * [Scatter Plots](#Scatter-Plots)
+
 The major components of the MRQy tool are illustrated in Figure 2, which can be sub-divided into three specific modules: Input, Backend Processing, and Front-end Visualization. 
 
 <p align="center">
