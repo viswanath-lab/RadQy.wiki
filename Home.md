@@ -113,11 +113,6 @@ These scatter plots are visualize based on the [Plotly](https://plotly.com/) pop
      <em>Figure 8. Scatter plots and control tools. Higligted nodes corespond to the selected patient.</em>
 </p>
 
-### Computational Tools
-MRQy has been made publicly accessible as an open-source project through GitHub ([https://github.com/ccipd/MRQy](https://github.com/ccipd/MRQy)), and can be downloaded as well as contributed to freely by any end-user.
-For our analysis, Python 3.7.4 was used for backend processing and Google Chrome 80.0.3987.149 for interacting with the front-end on a PC with Intel(R) Core(TM) i7 CPU 930 (3.60 GHz) and 32 GB RAM on a 64 bit Windows 10 operating system.
-Specific package dependencies for MRQy have included in the GitHub documentation [page](https://github.com/ccipd/MRQy).
-
 ## Format and Usage
 After the installation of all the prerequisite Python packages (specified in the installation instructions), MRQy can be run on a directory containing files for a given cohort via the command: 
 ```
