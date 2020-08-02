@@ -1,5 +1,21 @@
 [![MRQy](https://yt-embed.herokuapp.com/embed?v=SwQqt2iJAPw)](https://www.youtube.com/watch?v=SwQqt2iJAPw "MRQy")
-[![](http://img.youtube.com/embed?v=SwQqt2iJAPw)](http://www.youtube.com/watch?v=SwQqt2iJAPw "")
+
+<div align="center">
+      <a [![MRQy](https://yt-embed.herokuapp.com/embed?v=SwQqt2iJAPw)](https://www.youtube.com/watch?v=SwQqt2iJAPw "MRQy")>
+      </a>
+</div>
+
+<div align="center">
+      <a href="https://www.youtube.com/watch?v=StTqXEQ2l-Y">
+     <img 
+      src="https://img.youtube.com/vi/StTqXEQ2l-Y/0.jpg" 
+      alt="Everything Is AWESOME" 
+      style="width:100%;">
+      </a>
+    </div>
+
+
+
 # Table of Contents
 - [Introduction](#Introduction)
 - [Properties](#Properties)
