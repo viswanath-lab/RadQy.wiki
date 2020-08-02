@@ -1,14 +1,6 @@
 
 [![Everything Is AWESOME](https://yt-embed.herokuapp.com/embed?v=SwQqt2iJAPw)](https://www.youtube.com/watch?v=SwQqt2iJAPw "Everything Is AWESOME")
 
-
-
-<div align="left">
-      <a href="https://youtu.be/SwQqt2iJAPw">
-         <img src="https://user-images.githubusercontent.com/50635618/89112733-54d7b780-d435-11ea-84f7-f9a29075398b.PNG">
-      </a>
-</div>
-
 # Table of Contents
 - [Introduction](#Introduction)
 - [Properties](#Properties)
