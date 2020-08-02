@@ -1,5 +1,5 @@
 [![MRQy](https://yt-embed.herokuapp.com/embed?v=SwQqt2iJAPw)](https://www.youtube.com/watch?v=SwQqt2iJAPw "MRQy")
-[![](http://img.youtube.com/vi/SwQqt2iJAPw/0.jpg)](http://www.youtube.com/watch?v=SwQqt2iJAPw "")
+[![](http://img.youtube.com/embed?v=SwQqt2iJAPw)](http://www.youtube.com/watch?v=SwQqt2iJAPw "")
 # Table of Contents
 - [Introduction](#Introduction)
 - [Properties](#Properties)
