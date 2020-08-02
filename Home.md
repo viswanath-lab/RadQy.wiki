@@ -15,7 +15,7 @@
 
 
 
-[![MRQy](https://yt-embed.herokuapp.com/embed?v=SwQqt2iJAPw)](https://www.youtube.com/watch?v=SwQqt2iJAPw "MRQy")
+[![MRQy](https://yt-embed.herokuapp.com/embed?v=SwQqt2iJAPw)](https://www.youtube.com/watch?v=SwQqt2iJAPw "MRQy" style="width:100%;">)
 
 # Table of Contents
 - [Introduction](#Introduction)
