@@ -1,16 +1,5 @@
 [![MRQy](https://yt-embed.herokuapp.com/embed?v=SwQqt2iJAPw)](https://www.youtube.com/watch?v=SwQqt2iJAPw "MRQy")
 
-<div align="center">
-      <a href="https://www.youtube.com/watch?v=SwQqt2iJAPw">
-     <img 
-      src="https://user-images.githubusercontent.com/50635618/89112733-54d7b780-d435-11ea-84f7-f9a29075398b.PNG" 
-      alt="Everything Is AWESOME" 
-      style="width:200" height="300">
-      </a>
-    </div>
-
-
-
 # Table of Contents
 - [Introduction](#Introduction)
 - [Properties](#Properties)
