@@ -9,8 +9,16 @@ The manifest file to access the specific studies and sequences in this tutorial 
 2. Download the [TCGA-GBM manifest file](https://wiki.cancerimagingarchive.net/download/attachments/70223538/TCGA_GBM_MRQy.tcia?version=1&modificationDate=1594905743837&api=v2) for this cohort.
 3. This manifest file should open in the NBIA Data Retreiver tool, which should list all the studies used to be downloaded and allow you to specify the directory where the downloaded files should be stored. 
 
-### Results
-Analysis via MRQy took  93.5 minutes to process all 133 datasets in the raw TCGA-GBM cohort (approximately 42 s/dataset) and 101.6 minutes (approximately 46 s/dataset) for processed data.
+### Running MRQy
+Assuming you have downloaded or pulled MRQy from the repo, it can be run as explained earlier:
+```
+python QC.py output_folder_name "<directory of downloaded DICOM files>" 
+```
+In our testing, analysis via MRQy took  93.5 minutes to process all 133 datasets in the raw TCGA-GBM cohort (approximately 42 s/dataset). The output of this is a (_results.tsv_) that is stored within the _UserInterface/Data_ folder under the <output_folder_name> specified above. 
+
+### Using MRQy to understand quality assessment results
+A specialized front-end HTML interface ({\it{index.html}}) is available within the _UserInterface_ folder, which can be opened in the web browser of choice.
+
 Quality control of the TCGA-GBM cohort via the MRQy front-end interface (Figure 9(a)) revealed the following: 
 
 * _Imaging artifact detection:_ The PC chart of the <img src="https://render.githubusercontent.com/render/math?math=CJV"> measure (Figure 9(b), cohort mean <img src="https://render.githubusercontent.com/render/math?math=CJV= 1.30\pm0.06">)
