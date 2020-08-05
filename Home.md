@@ -3,6 +3,8 @@
 - [Properties](#Properties)
 - [Format and Usage](#Format-and-Usage)
 - [User-Specified Settings](#User-Specified-Settings)
+- [How MRQy works](https://github.com/ccipd/MRQy/wiki/An-Example-of-Quality-Control-using-MRQy)
+- [Usage example: MRQy for quality assessment of TCIA data](https://github.com/ccipd/MRQy/wiki/An-Example-of-Quality-Control-using-MRQy)
 
 ## Introduction
 Quality control (QC) is a basic step in the analysis of Magnetic Resonance Imaging (MRI) data through a machine learning standard pipeline. Individual datasets usually have too many imaging scans obtained from different centers and using a variety of scanner equipment.  A key aspect of utilizing these cohorts for reliable model development and optimization of computational imaging tools is to curate datasets with minimal to no artifacts; implying they are relatively homogeneous in appearance [1]. Evaluating variations and relative image quality between cohorts is thus critical to determine whether a machine learning model that was trained on one cohort will perform reproducibly on a different cohort. 
