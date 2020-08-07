@@ -18,7 +18,7 @@ The major components of the MRQy tool are illustrated in the Figure below, which
 </p>
 
 ### Input
-To ensure MRQy supported popular file formats for storing radiographic data (e.g. _.dcm_, _.nii_, _.mha_, and _.ima_), the packages _medpy_ and _pydicom_ libraries [7] are used. MRQy iteratively parses either a single directory input (containing files) or resources through a directory of directories, in order to read in the image volumes as well as image metadata.
+To ensure MRQy supported popular file formats for storing radiographic data (e.g. _.dcm_, _.nii_, _.mha_, and _.ima_), the packages _medpy_ and _pydicom_ libraries are used. MRQy iteratively parses either a single directory input (containing files) or resources through a directory of directories, in order to read in the image volumes as well as image metadata.
 
 ### Backend Processing
 #### Foreground Detection
@@ -83,7 +83,7 @@ All the slices for a given patient volume are shown. Any outlier datasets can be
 
 To examine how the MRI volumes in a cohort relate to one another as well as to examine site- or scanner-specific trends, 2 different "embeddings" were computed based on the t-SNE and UMAP algorithms within the Python backend.
 Both these algorithms take as input all 23 measures for each patient and output a 2-dimensional embedding space (visualized as a scatter plot) where similarities between patients are preserved. While t-SNE yields a relatively robust representation of overall cohort structure, UMAP additionally provides a topological data structure for the cohort.
-t-SNE was implemented using the  _sklearn.manifold_ Python package [7] with default parameters (e.g. _n_components = 2, perplexity = 30, random_state = 0_), while UMAP utilized the _umap-learn_ Python package [7] in the backend with default parameters (_n_components = 1, n_neighbors= 15, min_dist= 0.1, metric = "euclidean"_). 
+t-SNE was implemented using the  _sklearn.manifold_ Python package with default parameters (e.g. _n_components = 2, perplexity = 30, random_state = 0_), while UMAP utilized the _umap-learn_ Python package in the backend with default parameters (_n_components = 1, n_neighbors= 15, min_dist= 0.1, metric = "euclidean"_). 
 These scatter plots are visualized based on the [Plotly](https://plotly.com/) popular framework. Each panel has basic plot control functions.
 <p align="center">
   <img width="900" height="350" src="https://user-images.githubusercontent.com/50635618/88205381-ad7ba900-cc1a-11ea-825f-ad873b27b249.png">
