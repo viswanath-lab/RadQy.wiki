@@ -2,7 +2,6 @@
 - [Introduction](#Introduction)
 - [Properties](#Properties)
 - [Format and Usage](#Format-and-Usage)
-- [User-Specified Settings](#User-Specified-Settings)
 - [How MRQy works](https://github.com/ccipd/MRQy/wiki/How-MRQy-works)
 - [Usage example: MRQy for quality assessment of TCIA data](https://github.com/ccipd/MRQy/wiki/Quality-Assessment-using-MRQy:-An-Example)
 
