@@ -102,3 +102,10 @@ In addition, the user can supply a configuration for the foreground detection al
 python QC.py output_folder_name "input directory" -c "True"
 ```
 The default value for the -c flag is _False_ in which the whole body part is considered as the foreground mask.
+
+Moreover, the user can specify if the foreground masks are needed to be saved or not by:
+
+```
+python QC.py output_folder_name "input directory" -s "True"
+```
+The default value for the -s flag is _False_ in which the foreground mask won't save in the output directory. 
