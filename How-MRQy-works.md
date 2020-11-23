@@ -109,3 +109,9 @@ Moreover, the user can specify if the foreground masks are needed to be saved or
 python QC.py output_folder_name "input directory" -s "True"
 ```
 The default value for the -s flag is _False_ in which the foreground mask won't save in the output directory. 
+
+The user can also work with the input folder names as the subject's ID. This functionality may be useful for the same subjects with different series of scans (e.g. in DICOM files). The syntax for this option is as follows:
+```
+python QC.py output_folder_name "input directory" -f "True"
+```
+The default value for the -f flag is _False_.
