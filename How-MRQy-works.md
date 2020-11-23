@@ -121,3 +121,9 @@ In some experiments applying a QC action over a fraction of the whole volume is 
 python QC.py output_folder_name "input directory" -u  desired_value_percent
 ```
 The default value for the -n flag is _100%_ in which the whole volume is considered as the input. 
+
+In order to have quick QC results, the user can run MRQy over some samples of the scans instead of all scans through the bellow command: 
+```
+python QC.py output_folder_name "input directory" -b  sample_size
+```
+The default value for the -b flag is sample_size = 1 in which all the scans are considered as the input samples. 
