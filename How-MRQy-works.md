@@ -115,3 +115,9 @@ The user can also work with the input folder names as the subject's ID. This fun
 python QC.py output_folder_name "input directory" -f "True"
 ```
 The default value for the -f flag is _False_.
+
+In some experiments applying a QC action over a fraction of the whole volume is needed. By the following command, one can force MRQy to analyze  *desired_value percent* of the middle of the volume scans. 
+```
+python QC.py output_folder_name "input directory" -u  desired_value_percent
+```
+The default value for the -n flag is _100%_ in which the whole volume is considered as the input. 
