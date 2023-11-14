@@ -4,6 +4,7 @@
 - [Format and Usage](#Format-and-Usage)
 - [How MRQy works](https://github.com/ccipd/MRQy/wiki/How-MRQy-works)
 - [Usage example: MRQy for quality assessment of TCIA data](https://github.com/ccipd/MRQy/wiki/Quality-Assessment-using-MRQy:-An-Example)
+- Troubleshooting
 
 ## Introduction
 A key aspect to using MR imaging scans obtained from different institutions or scanners for reliable model development and optimization of computational imaging tools is to curate datasets with minimal to no artifacts; to ensure that inherent image quality issues do not impact model performance. Evaluating variations and relative image quality between cohorts could provide critical insights for determining whether a machine learning model or image analysis algorithm that was developed on one cohort will perform reproducibly on a different cohort. 
@@ -41,3 +42,30 @@ Further interrogation of cohort variations and artifact trends may be done readi
 * Using embedding plots (t-SNE and UMAP) to track specific site- or scanner-specific trends within the cohort. By visualizing the 2D space into which the entire cohort has been mapped, any clusters that can be identified typically correspond to site- and scanner-specific variations. The overall distribution of points in space also provides an indication of the variability within the entire cohort. 
 
 Each of the above functionalities is explained in more detail under [_How MRQy Works_](https://github.com/ccipd/MRQy/wiki/How-MRQy-works).
+
+
+## Troubleshooting
+### MRQy Image Loading Path
+#### Issue
+The MRQy tool is not loading images correctly due to path misconfigurations.
+#### Resolution Steps
+Modify the Output Directory in results.tsv. The results.tsv file contains a crucial setting that dictates where MRQy searches for output images. If the path is incorrect, MRQy will not be able to locate and load the images. Follow these steps to correct the path:
+1. Open the results.tsv file located in your MRQy output directory.
+2. Locate the #outdir line.
+3. Change the path specified next to #outdir to the actual directory where the MRQy output is stored.
+Update the Data Load Path in the User Interface
+To ensure MRQy consistently uses the correct image path:
+1. Navigate to the UserInterface/scripts/ directory in your MRQy installation.
+2. Open the data_load.js file in a text editor.
+3. Look for the DATA_PATH variable within the script.
+4. Update DATA_PATH to the absolute path of your MRQy output directory.
+Here's an example of what the change might look like in data_load.js:
+// Before
+let DATA_PATH = 'relative/path/to/data';
+
+// After
+let DATA_PATH = 'C:/absolute/path/to/data';
+Make sure to replace 'C:/absolute/path/to/data' with the actual path to your MRQy output data.
+
+By setting the DATA_PATH to an absolute directory, MRQy will directly reference the output data, bypassing the need to replicate the index.html, css, libs, scripts folders in the UserInterface folder for each QC.py execution.
+
