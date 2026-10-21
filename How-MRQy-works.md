@@ -122,7 +122,7 @@ Each line represents one participant, and each vertical axis represents a numeri
 Use this chart to compare measurement profiles, investigate relationships between variables, and identify potential outliers. Participants with similar profiles have overlapping or closely grouped lines. Selected participants are highlighted with darker lines.
 
 <p align="center">
-  <img width="1004" alt="RadQy parallel coordinate chart" src="https://github.com/user-attachments/assets/c8557da0-e398-49f0-a65c-f57e16d5efb1" />
+  <img width="970" height="320" alt="RadQy-parallel-coordinates-trimmed" src="https://github.com/user-attachments/assets/397e4623-8162-4010-a62a-5e32adb473fa" />
   <br>
   <em>Figure 3. Parallel coordinate chart showing variation across numeric metadata and quality measurements. The dark highlighted line represents participant P1, selected in Figure 2.</em>
 </p>
@@ -136,66 +136,105 @@ Use **Sort by** and the sort-direction control to change the ordering of partici
 Click **Switch to PCP** to return to the parallel coordinate chart.
 
 <p align="center">
-  <img width="1004" height="417" alt="RadQy-bar-chart" src="https://github.com/user-attachments/assets/d0f66821-2d1f-47a9-a3a5-69b5155f3a74" />
+  <img width="970" height="320" alt="RadQy-bar-chart-trimmed" src="https://github.com/user-attachments/assets/58db18d2-1447-47dc-9250-da964a5a2afe" />
   <br>
      <em>Figure 4. Bar chart comparing foreground intensity range (RNG) across ten participants, sorted by RNG in descending order.</em>
 </p>
 
-* _Images:_
-All the slices for a given patient volume are shown. Any outlier datasets can be quickly visually evaluated for obvious artifacts or issues.
+#### Images and Masks
+
+Select a participant in the table or a linked chart to inspect their exported slice previews. These previews correspond to the slices retained during processing.
+
+Use the **Image**, **FG Mask**, and **BG Mask** buttons to show or hide the original thumbnails, foreground masks, and background masks. Foreground and background masks are available only when RadQy was run with `--save-fgbg`.
+
+Review the thumbnails alongside the quality measurements to investigate potential artifacts. Inspect the masks to check whether the segmentation separates the intended foreground and background regions.
 
 <p align="center">
-  <img width="1100" height="170" src="https://user-images.githubusercontent.com/50635618/88200320-0136c400-cc14-11ea-8ce5-a705eb1ec65f.PNG">
+  <img width="1004" height="560" alt="RadQy-image-masks" src="https://github.com/user-attachments/assets/b2be5247-10e7-4db1-901e-66f0f81a2a1a" />
   <br>
-     <em>Figure 5. A snapshot of the image section front-end.</em>
+  <em>Figure 5. Slice previews for participant P1, showing the image thumbnail (im), foreground mask (fg), and background mask (bg).</em>
 </p>
 
-#### Scatter Plots
+#### UMAP
 
-To examine how the MRI volumes in a cohort relate to one another as well as to examine site- or scanner-specific trends, 2 different "embeddings" were computed based on the t-SNE and UMAP algorithms within the Python backend.
-Both these algorithms take as input all 23 measures for each patient and output a 2-dimensional embedding space (visualized as a scatter plot) where similarities between patients are preserved. While t-SNE yields a relatively robust representation of overall cohort structure, UMAP additionally provides a topological data structure for the cohort.
-t-SNE was implemented using the  _sklearn.manifold_ Python package with default parameters (e.g. _n_components = 2, perplexity = 30, random_state = 0_), while UMAP utilized the _umap-learn_ Python package in the backend with default parameters (_n_components = 1, n_neighbors= 15, min_dist= 0.1, metric = "euclidean"_). 
-These scatter plots are visualized based on the [Plotly](https://plotly.com/) popular framework. Each panel has basic plot control functions.
+RadQy computes a UMAP embedding in the browser to explore similarities and differences between participants. Each point represents one participant. The default view uses two dimensions.
+
+The embedding uses visible columns identified as numeric, which may include metadata, quality measurements, and user-added fields. Changing the available numeric columns can therefore change the embedding.
+
+Use the UMAP controls to adjust:
+
+- **nComponents:** Number of embedding dimensions.
+- **nNeighbors:** Neighborhood size used when constructing the embedding; adjusted internally for the number of participants.
+- **distanceFn:** Distance function used to compare participants.
+- **minDist:** Minimum-distance parameter controlling how tightly points can group.
+- **Spread:** Parameter controlling the embedding’s overall scale.
+
+Participant selections are linked to the table, charts, and image views. Use the plot controls to zoom, pan, and select points.
+
+UMAP can help investigate potential cohort structure and acquisition-related patterns. Clusters alone do not establish batch effects or image quality differences; interpret them alongside metadata, measurements, and image review.
+
+The current interface provides UMAP rather than t-SNE. Embedding coordinates are computed in the frontend and are not saved in the backend `results.tsv`.
+
 <p align="center">
-  <img width="900" height="350" src="https://user-images.githubusercontent.com/50635618/88205381-ad7ba900-cc1a-11ea-825f-ad873b27b249.png">
+  <img width="1004" height="371" alt="RadQy-UMAP" src="https://github.com/user-attachments/assets/ea86c2d6-69f5-4a10-bd00-08dd83a6703a" />
   <br>
-     <em>Figure 6. Scatter plots and control tools. Highlighted nodes correspond to the selected patient from the Figures above.</em>
+  <em>Figure 6. Browser-based UMAP visualization of ten participants. The dark highlighted point represents participant P1. Controls allow adjustment of embedding parameters and exploration of the plot.</em>
+</p>
+
+#### Cohort Finder
+
+Cohort Finder groups participants using k-means clustering of their current two-dimensional UMAP coordinates. It can also assign train/test labels within each cluster.
+
+To use Cohort Finder:
+
+1. Load a dataset and display its UMAP visualization.
+2. Click **Cohort Finder**.
+3. Choose the number of clusters (`k`), between 2 and the number of participants.
+4. Optionally specify the percentage of participants assigned to training within each cluster.
+5. Apply the settings to generate cluster and split labels.
+
+The results are added to the table as auxiliary columns:
+
+- **CohortCluster:** Cluster membership for each participant.
+- **CohortSplit:** Training or test assignment.
+
+These labels support further cohort exploration and can be exported with the results table. They do not move image files or train a model.
+
+Clustering depends on the current UMAP embedding. Changing the input variables or embedding parameters can change the resulting groups. Random initialization and train/test assignment can also produce different results between runs.
+
+#### AI-Assisted Reporting
+
+RadQy provides optional AI-assisted reporting to summarize the loaded dataset and answer questions about its metadata and quality measurements.
+
+To use this feature:
+
+1. Load a `results.tsv` file.
+2. Click **Report** and confirm that you want to open the report panel.
+3. Enter an OpenAI API key and connect.
+4. Review the generated report and use the question field to ask about the loaded dataset.
+5. Use **Copy** to retain the generated report.
+
+An internet connection and an OpenAI API key with available API usage are required. API requests may incur charges.
+
+The reporting workflow sends table-derived context to OpenAI, including the dataset name, summary statistics, example categorical values, and participant identifiers associated with extreme measurements or potential outliers. Scan images are not sent by this workflow.
+
+Users can optionally save the API key encrypted on the device using a passphrase. Otherwise, the key is held in memory for the current page session.
+
+Reports are based on the available table data, rather than direct inspection of scan images. Review generated statements against the measurements, metadata, and image previews before using them in an analysis or publication.
+
+<p align="center">
+  <img width="525" height="380" alt="RadQy-AI-report-setup-trimmed" src="https://github.com/user-attachments/assets/cdc15a8c-a483-4e09-a370-ad8d490595c8" />
+  <br>
+  <em>Figure 8. AI-assisted reporting setup, including report type, OpenAI API key entry, and optional encrypted key storage.</em>
 </p>
 
 ### User-Specified Settings
-By default, MRQy extracts a series of metadata information as well as image quality measures, as described above. Additional tag fields or private metadata can also be pulled from each scan based on specifying them via a _.txt_ file input as follows:
-```
-python QC.py output_folder_name "input directory" -t "tags .txt address"
-```
 
-In addition, the user can supply a configuration for the foreground detection algorithm - either to detect objects separately or as a single object.  By using the following command, the tool computes the foreground region for each image object separately:
-```
-python QC.py output_folder_name "input directory" -c "True"
-```
-The default value for the -c flag is _False_ in which the whole body part is considered as the foreground mask.
+RadQy provides command-line options for selecting the input dataset, scan type, segmentation method, slice sampling, and mask export. Run commands from the repository’s root directory.
 
-Moreover, the user can specify if the foreground masks are needed to be saved or not by:
+#### Input Directory and Scan Type
 
-```
-python QC.py output_folder_name "input directory" -s "True"
-```
-The default value for the -s flag is _False_ in which the foreground mask won't save in the output directory. 
+Specify the input directory with `--inputdir` and select `mri` or `ct` using `--scantype`:
 
-The user can also work with the input folder names as the subject's ID. This functionality may be useful for the same subjects with different series of scans (e.g. in DICOM files). The syntax for this option is as follows:
-```
-python QC.py output_folder_name "input directory" -f "True"
-```
-The default value for the -f flag is _False_.
-
-In some experiments applying a QC action over a fraction of the whole volume is needed. By the following command, one can force MRQy to analyze  *desired_value percent* of the middle of the volume scans. 
-```
-python QC.py output_folder_name "input directory" -u  desired_value_percent
-```
-The default value for the -n flag is _100%_ in which the whole volume is considered as the input. 
-
-In order to have quick QC results, the user can run MRQy over some samples of the scans instead of all scans through the bellow command: 
-```
-python QC.py output_folder_name "input directory" -b  sample_size
-```
-The default value for the -b flag is sample_size = 1 in which all the scans are considered as the input samples. 
-
+```bash
+python backend/radqy.py --inputdir "PATH_TO_DATASET" --scantype mri
