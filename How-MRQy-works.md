@@ -1,15 +1,19 @@
 
-
 # Table of Contents
-- [Input](#Input)
-- [Backend Processing](#Backend-Processing)
-  * [Foreground Detection](#Foreground-Detection)
-  * [Information Extraction](#Information-Extraction)
-- [Front-end Visualization](#Front-End-Visualization)
-  * [Tables](#Tables)
-  * [Charts](#Charts)
-  * [Scatter Plots](#Scatter-Plots)
-- [User-specified Settings](#User-Specified-Settings)
+
+- [Input](#input)
+- [Backend Processing](#backend-processing)
+  - [Foreground and Background Segmentation](#foreground-and-background-segmentation)
+  - [Information Extraction](#information-extraction)
+  - [Metadata and Quality Measurement Reference](#metadata-and-quality-measurement-reference)
+- [Front-end Visualization](#front-end-visualization)
+  - [Results Table](#results-table)
+  - [Charts](#charts)
+  - [Images and Masks](#images-and-masks)
+  - [UMAP](#umap)
+  - [Cohort Finder](#cohort-finder)
+  - [AI-Assisted Reporting](#ai-assisted-reporting)
+- [User-Specified Settings](#user-specified-settings)
 
 RadQy consists of three main components: input, backend processing, and frontend visualization. The Python backend reads imaging data, extracts available metadata, selects slices, computes foreground/background masks and image quality measurements, and exports results. The browser-based frontend supports interactive review of these results through tables, charts, UMAP, and image views, with additional tools for cohort exploration and optional AI-assisted reporting.
 
@@ -108,7 +112,7 @@ Use **Copy** or **Save** to export results. Save exports visible columns for sel
 <p align="center">
   <img width="1004" height="279" alt="RadQy-table" src="https://github.com/user-attachments/assets/356ec49f-2f2c-4f2d-980f-920c54ce3d7b" />
   <br>
-     <em>*Figure 2. RadQy results table displaying participant metadata and quality measurements. Participant P1 is selected for linked review across the charts, UMAP visualization, and image panel.*  </em>
+     <em>Figure 2. RadQy results table displaying participant metadata and quality measurements. Participant P1 is selected for linked review across the charts, UMAP visualization, and image panel.  </em>
 </p>
 
 #### Charts
