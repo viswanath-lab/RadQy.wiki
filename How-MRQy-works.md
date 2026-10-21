@@ -41,24 +41,45 @@ frontend/Data/<dataset_name>/
 ```
 
 ### Backend Processing
-#### Foreground Detection
-As the MRI volume input to MRQy could be acquired from any body region, it is crucial to first identify the primary area within the volume from which quality measures are calculated. An in-house image processing algorithm was developed to efficiently and automatically extract and separate the background (outside the body) from the foreground (primary region of interest).
+#### Foreground and Background Segmentation
+
+RadQy separates each selected image slice into foreground and background regions used to calculate image quality measurements.
+
+Users can choose among three segmentation methods using `--segmenter`: `otsuhull` (default), `adaptiveborder`, and `unet`. The U-Net method requires a trained model checkpoint at `backend/seg/mri/models/unet.pt`.
+
+Masks are computed during quality assessment even when they are not saved. Include `--save-fgbg` to export foreground and background masks as PNG files for visual inspection.
 
 #### Information Extraction
-Two major types of information are extracted from each MRI volume, broadly categorized as _Metadata_ and _Measurements_ (summarized in the  Table below). These are saved into a tab-separated file for further analysis.
 
-* _Metadata:_
-This information is directly extracted from file headers, such as voxel resolution or MRI volume dimensions (summarized in Rows 1-10). In addition to a default set of tags, additional metadata can be extracted from file header [based on user specifications](#User-Specified-Settings).
+RadQy extracts two main categories of information: **Metadata** and **Quality Measurements**. These are saved for each participant group in a tab-separated file, `results.tsv`.
 
-* _Measurements:_
-These were selected from a survey of the medical imaging literature for detecting specific artifacts in MRI scans. 
-This list includes statistical measures (e.g. range, variance, %CV) as well as second-order statistics and filter-based measures (e.g. contrast per pixel (CPP), entropy focus criterion (EFC), signal-to-noise ratios of different regions). Rows 13-23 summarizes the measures extracted by MRQy, their mathematical formulation, and what type of artifact they are each intended to quantify.
+- **Metadata:** Available information describing the scan and its acquisition, such as manufacturer, magnetic field strength, image dimensions, pixel spacing, and slice thickness. DICOM metadata fields are configured in `backend/config/mri-tags.yaml` or `backend/config/ct-tags.yaml`, selected through `--scantype`. For NIfTI inputs, geometry is read from the image header, while optional JSON sidecars can supply additional metadata. Fields unavailable across the selected input are omitted from the output.
 
-<p align="center">
-  <img width="750" src="https://user-images.githubusercontent.com/50635618/76733243-cb9a3f80-6736-11ea-8100-a1bdb6f60d3f.png">
-  <br>
-     <em>Table of metadata and measurements extracted. </em>
-</p>
+- **Quality Measurements:** Measurements describing image intensity distributions, variation, contrast, and signal-to-noise characteristics. RadQy computes measurements for each selected slice and averages the finite results independently for each participant group. If a measurement has no finite results, its participant-level value is left missing and displayed as `NA` in the frontend.
+
+The output also includes the selected slice count (`NSL`) and `FAIL_FRAC`, which currently counts non-finite metric results across slices. Despite its name, `FAIL_FRAC` is a count rather than a normalized fraction and does not include every type of processing failure.
+
+Results are stored in `frontend/Data/<dataset_name>/results.tsv` for further analysis and interactive review.
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h4><span>Metadata and Quality Measurement Reference</span></h4><p><span>The following tables describe the default MRI metadata fields and the quality measurements registered in RadQy. Metadata availability depends on the input format and configuration. CT metadata fields are configured separately in </span><code><span>backend/config/ct-tags.yaml</span></code><span>.</span></p><p><strong><span>Metadata</span></strong></p>
+Field | Description | Units
+-- | -- | --
+NSL | Number of selected slices in the participant group | Count
+MFR | Scanner manufacturer | Text
+B0 | Magnetic field strength | T
+TR | Repetition time | As supplied by the source metadata
+TE | Echo time | As supplied by the source metadata
+ROW | Number of image rows | Pixels
+COL | Number of image columns | Pixels
+VRX | First in-plane spacing component | mm
+VRY | Second in-plane spacing component | mm
+VRZ | DICOM slice thickness or NIfTI through-plane voxel spacing | mm
+
+<p><strong><span>Aggregation and implementation notes</span></strong></p><ul><li><p><span>Finite per-slice measurements are averaged independently for each participant group. Missing results appear as </span><code><span>NA</span></code><span> in the frontend.</span></p></li><li><p><code><span>SNR1</span></code><span>, </span><code><span>SNR2</span></code><span>, </span><code><span>SNR4</span></code><span>, </span><code><span>CNR</span></code><span>, </span><code><span>CJV</span></code><span>, and </span><code><span>FBER</span></code><span> use </span><code><span>μF / σF</span></code><span> as a fallback when their background-dependent calculation is unavailable or invalid.</span></p></li><li><p><code><span>CVP</span></code><span> currently uses all supplied foreground values rather than a separately sampled foreground patch.</span></p></li><li><p><span>† The Fourier, wavelet, and GLCM implementations require two-dimensional input. The current processing loop supplies flattened foreground values, so these measurements return missing values through that pipeline.</span></p></li><li><p><code><span>CPP</span></code><span> reshapes flattened foreground values into a single-column array, which does not preserve the original two-dimensional pixel neighborhoods.</span></p></li><li><p><code><span>PSNR</span></code><span> can fail when the foreground and background arrays have incompatible lengths.</span></p></li><li><p><code><span>FAIL_FRAC</span></code><span> does not include skipped image reads, segmentation failures, or metric exceptions.</span></p></li></ul></body></html><!--EndFragment-->
+</body>
+</html>
 
 ### Front-end Visualization
 The interactive user-interface of MRQy is built as a locally hosted HTML5/Javascript file (compatible with most popular web browsers such as Google Chrome, Firefox, and Chromium) that is specifically designed to enable real-time analytics, data filtering, and interactive visualization by the end-user. The goal is to allow end-users to easily investigate trends in site- or scanner-variations within an MRI cohort, as well as identify those scans that require additional processing due to the presence of artifacts. The MRQy interface splits into 3 major sections, all of which are inter-connected. Any individual section can also be disabled or re-enabled by the end-user to provide a fully customizable interface.
