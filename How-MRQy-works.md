@@ -9,7 +9,7 @@
   * [Scatter Plots](#Scatter-Plots)
 - [User-specified Settings](#User-Specified-Settings)
 
-The major components of the MRQy tool are illustrated in the Figure below, which can be sub-divided into three specific modules: Input, Backend Processing, and Front-end Visualization. 
+RadQy consists of three main components: input, backend processing, and frontend visualization. The Python backend reads imaging data, extracts available metadata, selects slices, computes foreground/background masks and image quality measurements, and exports results. The browser-based frontend supports interactive review of these results through tables, charts, UMAP, and image views, with additional tools for cohort exploration and optional AI-assisted reporting.
 
 <p align="center">
   <img width="750" height="350" src="https://user-images.githubusercontent.com/50635618/88086388-4c3dd200-cb55-11ea-8008-e09d9851e140.PNG">
@@ -18,7 +18,24 @@ The major components of the MRQy tool are illustrated in the Figure below, which
 </p>
 
 ### Input
-To ensure MRQy supported popular file formats for storing radiographic data (e.g. _.dcm_, _.nii_, _.mha_, and _.ima_), the packages _medpy_ and _pydicom_ libraries are used. MRQy iteratively parses either a single directory input (containing files) or resources through a directory of directories, in order to read in the image volumes as well as image metadata.
+
+RadQy recursively searches the directory supplied through `--inputdir` for supported imaging files.
+
+Supported inputs include:
+
+- **DICOM:** Image files read using pydicom, including files with `.dcm` or `.dicom` extensions and other files identified by a DICOM header.
+- **NIfTI:** Scalar 2D or 3D images with `.nii` or `.nii.gz` extensions, read using SimpleITK. Four-dimensional NIfTI images are not currently supported.
+- **Optional JSON sidecars:** NIfTI files may have a matching JSON file containing additional metadata. For example, `scan.nii.gz` may be accompanied by `scan.json`. Available matching fields supplement the geometry information read from the NIfTI header.
+
+Use `--scantype mri` or `--scantype ct` to select the corresponding metadata configuration.
+
+For processing and output, RadQy groups slices by the top-level folder within the input directory, the immediate parent folder, and the patient ID. For NIfTI inputs, the patient ID is obtained from supported sidecar fields when available; otherwise, the filename is used. Keep different scan series in separate folders to avoid combining them into one participant group.
+
+The input directory’s name determines the output dataset folder:
+
+```text
+frontend/Data/<dataset_name>/
+```
 
 ### Backend Processing
 #### Foreground Detection
