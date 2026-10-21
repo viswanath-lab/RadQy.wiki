@@ -84,32 +84,61 @@ Results are stored in `frontend/Data/<dataset_name>/results.tsv` for further ana
 </html>
 
 ### Front-end Visualization
-The interactive user-interface of MRQy is built as a locally hosted HTML5/Javascript file (compatible with most popular web browsers such as Google Chrome, Firefox, and Chromium) that is specifically designed to enable real-time analytics, data filtering, and interactive visualization by the end-user. The goal is to allow end-users to easily investigate trends in site- or scanner-variations within an MRI cohort, as well as identify those scans that require additional processing due to the presence of artifacts. The MRQy interface splits into 3 major sections, all of which are inter-connected. Any individual section can also be disabled or re-enabled by the end-user to provide a fully customizable interface.
 
-#### Tables
-Extracted metadata and measures appear in separate tables within the interface. Each table has sortable columns to easily view outliers in numeric values. Any incomplete metadata values are displayed as "NA" (as well as being ignored in subsequent visualizations). Information can easily be copied out of the tables, which are also fully configurable including allowing for removal of specific subjects or specific columns. 
+RadQy provides a browser-based HTML/JavaScript interface for exploring metadata, image quality measurements, and scan previews. Open `frontend/index.html`, click **View Results**, and select the generated `results.tsv`.
+
+The interface includes a results table, parallel coordinate and bar charts, UMAP visualization, and image and mask views. Participant selections are linked across these views. Panels can be shown or hidden using the buttons at the top of the interface.
+
+Additional tools support annotations, external metadata imports, custom participant selection, table export, cohort exploration, and optional AI-assisted reporting.
+
+#### Results Table
+
+Metadata and quality measurements appear together in a single sortable table. Columns are grouped as:
+
+- **TAGs:** Extracted metadata and selected slice counts.
+- **IQMs:** Image quality measurements.
+- **AUXs:** Participant information and user-created annotations.
+- **EXTs:** Imported external data.
+
+Click a column heading to sort the results. Select participants to highlight their corresponding entries in linked charts and UMAP and display their scan previews. Missing measurement values are displayed as `NA`.
+
+Users can add editable annotation columns, show or hide columns through the **Metrics** menu, and remove selected participants from the current review. External columns can be loaded from CSV, TSV, TXT, or Excel files. Imported data aligns by row position rather than patient ID, so its row order must match the RadQy table.
+
+Use **Copy** or **Save** to export results. Save exports visible columns for selected participants, or all participants when none are selected, to Excel when the bundled Excel library is available. Export the table to retain annotations and review changes. 
 <p align="center">
-  <img width="1100" height="370" src="https://user-images.githubusercontent.com/50635618/88191985-02fb8a00-cc0a-11ea-8156-fe541da06915.PNG">
+  <img width="1004" height="279" alt="RadQy-table" src="https://github.com/user-attachments/assets/356ec49f-2f2c-4f2d-980f-920c54ce3d7b" />
   <br>
-     <em>Figure 2. Snapshot of both metadata and measures tables of the MRQy front-end. The highlighted row for patient ID TCGA-76-6663 is selected in both tables.  </em>
+     <em>*Figure 2. RadQy results table displaying participant metadata and quality measurements. Participant P1 is selected for linked review across the charts, UMAP visualization, and image panel.*  </em>
 </p>
 
 #### Charts
-* _Parallel Coordinate (PC):_
-This is a multivariate visualization tool that has been shown to be effective for understanding trends within multi-variate datasets. For each MRI volume, a polyline is plotted (i.e. an unbroken line segment) which connects vertices of patient measurements on the parallel axes; i.e the vertex position on each axis corresponds to the value of the point for that specific metadata field or measure. The PC chart offers a visual approach to check variations in each measure as they related to the rest of the cohort as well as aid in the identification of outliers. If all the patients are consistent in all the measures, a series of straight lines would be plotted across all of the axes. 
+
+RadQy provides parallel coordinate and bar charts for comparing numeric metadata and quality measurements across participants. Participant selections are linked to the results table, UMAP, and image views.
+
+##### Parallel Coordinates
+
+Each line represents one participant, and each vertical axis represents a numeric metadata field or quality measurement. The position of the line on each axis indicates that participant’s value.
+
+Use this chart to compare measurement profiles, investigate relationships between variables, and identify potential outliers. Participants with similar profiles have overlapping or closely grouped lines. Selected participants are highlighted with darker lines.
+
 <p align="center">
-  <img width="1100" height="230" src="https://user-images.githubusercontent.com/50635618/88192322-64bbf400-cc0a-11ea-922b-93a7f0d2cfe7.PNG">
+  <img width="1004" alt="RadQy parallel coordinate chart" src="https://github.com/user-attachments/assets/c8557da0-e398-49f0-a65c-f57e16d5efb1" />
   <br>
-     <em>Figure 3. A snapshot of the PC chart. The yellow highlighted line corresponds to the selected row in Figure 2.</em>
+  <em>Figure 3. Parallel coordinate chart showing variation across numeric metadata and quality measurements. The dark highlighted line represents participant P1, selected in Figure 2.</em>
 </p>
 
-* _Bar:_
-A single bar is plotted per MRI volume for a selected variable (either metadata or measures). This provides an alternative approach to evaluating individual variables, where outliers would be markedly taller or shorter than the remainder of the cohort. 
+##### Bar Chart
+
+Click **Switch to BAR** to display the bar chart. Each bar represents one participant’s value for the variable selected under **Measure by**.
+
+Use **Sort by** and the sort-direction control to change the ordering of participants. Selecting a participant highlights the corresponding bar and updates the linked views.
+
+Click **Switch to PCP** to return to the parallel coordinate chart.
 
 <p align="center">
-  <img width="1100" height="230" src="https://user-images.githubusercontent.com/50635618/88197409-7607ff00-cc10-11ea-9de9-c2c283df2a91.PNG">
+  <img width="1004" height="417" alt="RadQy-bar-chart" src="https://github.com/user-attachments/assets/d0f66821-2d1f-47a9-a3a5-69b5155f3a74" />
   <br>
-     <em>Figure 4. A snapshot of the bar chart. By clicking on the bar chart button in Figure 3 this plot will be shown. The yellow highlighted bar corresponds to the selected subject in Figures 2 and 3.</em>
+     <em>Figure 4. Bar chart comparing foreground intensity range (RNG) across ten participants, sorted by RNG in descending order.</em>
 </p>
 
 * _Images:_
