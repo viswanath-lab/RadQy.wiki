@@ -238,3 +238,79 @@ Specify the input directory with `--inputdir` and select `mri` or `ct` using `--
 
 ```bash
 python backend/radqy.py --inputdir "PATH_TO_DATASET" --scantype mri
+```
+
+For CT data, replace `mri` with `ct`. The scan type selects the corresponding metadata configuration.
+
+#### Segmentation Method
+
+Use `--segmenter` to choose `otsuhull` (default), `adaptiveborder`, or `unet`:
+
+```bash
+python backend/radqy.py --inputdir "PATH_TO_DATASET" --scantype mri --segmenter adaptiveborder
+```
+
+The U-Net method requires the checkpoint at `backend/seg/mri/models/unet.pt`.
+
+#### Middle-Slice Selection
+
+Use `--middle-percent` to retain a central percentage of slices within each participant group. The default is `100`, which retains all slices.
+
+For example, retain the middle half:
+
+```bash
+python backend/radqy.py --inputdir "PATH_TO_DATASET" --scantype mri --middle-percent 50
+```
+
+#### Slice Sampling
+
+Use `--num-samples` to set the sampling stride after middle-slice selection. The default is `1`, which processes every retained slice. A value of `2` processes every other retained slice:
+
+```bash
+python backend/radqy.py --inputdir "PATH_TO_DATASET" --scantype mri --num-samples 2
+```
+
+#### Foreground and Background Mask Export
+
+Include `--save-fgbg` to export foreground and background masks as PNG files:
+
+```bash
+python backend/radqy.py --inputdir "PATH_TO_DATASET" --scantype mri --save-fgbg
+```
+
+Mask export is disabled by default. Segmentation is still performed when masks are not exported.
+
+#### Metadata Configuration
+
+Edit the appropriate YAML file to configure metadata extraction:
+
+- MRI: `backend/config/mri-tags.yaml`
+- CT: `backend/config/ct-tags.yaml`
+
+Entries map metadata field names to output abbreviations. For example:
+
+```yaml
+Acquisition:
+  Manufacturer: MFR
+  Magnetic Field Strength: B0
+  Repetition Time: TR
+  Echo Time: TE
+```
+
+For DICOM inputs, field names must correspond to supported DICOM keywords when spaces are removed. Additional fields are included only when values are available in the selected input.
+
+#### Processing Progress
+
+Include `--verbose` to display additional file and slice processing information:
+
+```bash
+python backend/radqy.py --inputdir "PATH_TO_DATASET" --scantype mri --verbose
+```
+
+#### Combining Options
+
+Options can be combined. This example processes every other slice within the middle half of each participant group, uses OtsuHull segmentation, and exports masks:
+
+```bash
+python backend/radqy.py --inputdir "PATH_TO_DATASET" --scantype mri --middle-percent 50 --num-samples 2 --segmenter otsuhull --save-fgbg
+```
