@@ -13,7 +13,7 @@ RadQy is an open-source quality assurance and evaluation platform for MRI and CT
 
 RadQy accepts DICOM and scalar 2D or 3D NIfTI images (`.nii` and `.nii.gz`), with optional JSON sidecars for additional NIfTI metadata. It can be used as a pre-analytical quality assessment step before radiomics, image analysis, and machine learning.
 
-[![RadQy](https://yt-embed.herokuapp.com/embed?v=SwQqt2iJAPw)](https://www.youtube.com/watch?v=SwQqt2iJAPw "RadQy")
+[Watch the RadQy demo](https://youtu.be/pzJUZovFlT0)
 
 ## Properties
 RadQy combines a Python processing backend with an interactive HTML/JavaScript frontend. The backend extracts metadata, selects slices for analysis, separates foreground and background regions, computes quality measurements, and exports results and preview images.
@@ -52,7 +52,7 @@ The interface supports several approaches to quality review:
 * **Cohort Finder:** Cluster participants using their UMAP coordinates and optionally assign train/test labels within each cluster.
 * **Export:** Copy or save table results to retain annotations and review changes.
 
-Detailed descriptions of these features are provided in [[How RadQy works](https://github.com/viswanath-lab/RadQy/wiki/How-MRQy-works)](https://github.com/viswanath-lab/RadQy/wiki/How-MRQy-works).
+Detailed descriptions of these features are provided in [How RadQy works](https://github.com/viswanath-lab/RadQy/wiki/How-MRQy-works).
 
 
 ## Troubleshooting
@@ -96,6 +96,7 @@ Foreground and background masks are saved only when RadQy is run with `--save-fg
 python backend/radqy.py --inputdir "PATH_TO_DATASET" --scantype mri --save-fgbg
 ```
 
+Replace `PATH_TO_DATASET` with your input directory. For CT data, use `--scantype ct`.
 After processing, load the updated `results.tsv`, select a participant, and enable **FG Mask** or **BG Mask**.
 
 #### 5. Check Browser Access
