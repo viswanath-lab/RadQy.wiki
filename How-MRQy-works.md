@@ -64,18 +64,20 @@ Results are stored in `frontend/Data/<dataset_name>/results.tsv` for further ana
 <html>
 <body>
 <!--StartFragment--><html><head></head><body><h4><span>Metadata and Quality Measurement Reference</span></h4><p><span>The following tables describe the default MRI metadata fields and the quality measurements registered in RadQy. Metadata availability depends on the input format and configuration. CT metadata fields are configured separately in </span><code><span>backend/config/ct-tags.yaml</span></code><span>.</span></p><p><strong><span>Metadata</span></strong></p>
-Field | Description | Units
--- | -- | --
-NSL | Number of selected slices in the participant group | Count
-MFR | Scanner manufacturer | Text
-B0 | Magnetic field strength | T
-TR | Repetition time | As supplied by the source metadata
-TE | Echo time | As supplied by the source metadata
-ROW | Number of image rows | Pixels
-COL | Number of image columns | Pixels
-VRX | First in-plane spacing component | mm
-VRY | Second in-plane spacing component | mm
-VRZ | DICOM slice thickness or NIfTI through-plane voxel spacing | mm
+
+| Field | Description | Units |
+| --- | --- | --- |
+| `NSL` | Number of selected slices in the participant group | Count |
+| `MFR` | Scanner manufacturer | Text |
+| `B0` | Magnetic field strength | T |
+| `TR` | Repetition time | Source metadata units |
+| `TE` | Echo time | Source metadata units |
+| `ROW` | Number of image rows | Pixels |
+| `COL` | Number of image columns | Pixels |
+| `VRX` | First in-plane spacing component | mm |
+| `VRY` | Second in-plane spacing component | mm |
+| `VRZ` | DICOM slice thickness or NIfTI through-plane spacing | mm |
+
 
 <p><strong><span>Aggregation and implementation notes</span></strong></p><ul><li><p><span>Finite per-slice measurements are averaged independently for each participant group. Missing results appear as </span><code><span>NA</span></code><span> in the frontend.</span></p></li><li><p><code><span>SNR1</span></code><span>, </span><code><span>SNR2</span></code><span>, </span><code><span>SNR4</span></code><span>, </span><code><span>CNR</span></code><span>, </span><code><span>CJV</span></code><span>, and </span><code><span>FBER</span></code><span> use </span><code><span>μF / σF</span></code><span> as a fallback when their background-dependent calculation is unavailable or invalid.</span></p></li><li><p><code><span>CVP</span></code><span> currently uses all supplied foreground values rather than a separately sampled foreground patch.</span></p></li><li><p><span>† The Fourier, wavelet, and GLCM implementations require two-dimensional input. The current processing loop supplies flattened foreground values, so these measurements return missing values through that pipeline.</span></p></li><li><p><code><span>CPP</span></code><span> reshapes flattened foreground values into a single-column array, which does not preserve the original two-dimensional pixel neighborhoods.</span></p></li><li><p><code><span>PSNR</span></code><span> can fail when the foreground and background arrays have incompatible lengths.</span></p></li><li><p><code><span>FAIL_FRAC</span></code><span> does not include skipped image reads, segmentation failures, or metric exceptions.</span></p></li></ul></body></html><!--EndFragment-->
 </body>
