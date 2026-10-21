@@ -14,7 +14,7 @@
 RadQy consists of three main components: input, backend processing, and frontend visualization. The Python backend reads imaging data, extracts available metadata, selects slices, computes foreground/background masks and image quality measurements, and exports results. The browser-based frontend supports interactive review of these results through tables, charts, UMAP, and image views, with additional tools for cohort exploration and optional AI-assisted reporting.
 
 <p align="center">
-  <img width="2400" height="1510" alt="download" src="https://github.com/user-attachments/assets/85c3b1e4-83f1-4878-8bd7-212e70007c87" />
+  <img width="1200" alt="download" src="https://github.com/user-attachments/assets/85c3b1e4-83f1-4878-8bd7-212e70007c87" />
   <br>
      <em>Figure 1. RadQy workflow showing imaging inputs, backend processing, and interactive frontend visualization. Dashed arrows indicate optional mask export and AI-assisted reporting.
 </em>
