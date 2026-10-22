@@ -18,9 +18,9 @@
 RadQy consists of three main components: input, backend processing, and frontend visualization. The Python backend reads imaging data, extracts available metadata, selects slices, computes foreground/background masks and image quality measurements, and exports results. The browser-based frontend supports interactive review of these results through tables, charts, UMAP, and image views, with additional tools for cohort exploration and optional AI-assisted reporting.
 
 <p align="center">
-  <img width="1200" alt="Figure-1-workflow-N129" src="https://github.com/user-attachments/assets/a791f3cb-e4ea-4446-9ec3-4f592fa610f3" />
+  <img width="1200" alt="Figure-1-workflow" src="https://github.com/user-attachments/assets/ef757407-d9ec-42e4-aa9d-dd88f450fc54" />
   <br>
-     <em>Figure 1. RadQy workflow showing imaging inputs, backend processing, and interactive frontend visualization for a 129-participant pre-treatment MRI cohort. Dashed arrows indicate optional mask export and AI-assisted reporting.
+     <em>Figure 1. RadQy workflow showing imaging inputs, backend processing, and interactive frontend visualization for a 150-participant BraTS-PEDs T1c cohort. Dashed arrows indicate optional mask export and AI-assisted reporting. The frontend inset combines actual interface panels.
 </em>
 </p>
 
@@ -45,29 +45,32 @@ frontend/Data/<dataset_name>/
 ```
 
 ### Backend Processing
+
 #### Foreground and Background Segmentation
 
 RadQy separates each selected image slice into foreground and background regions used to calculate image quality measurements.
 
-Users can choose among three segmentation methods using `--segmenter`: `otsuhull` (default), `adaptiveborder`, and `unet`. The U-Net method requires a trained model checkpoint at `backend/seg/mri/models/unet.pt`.
+Users can choose among three implemented segmentation methods using `--segmenter`: `otsuhull` (default), `adaptiveborder`, and `unet`. The U-Net method requires a trained model checkpoint at `backend/seg/mri/models/unet.pt`.
 
-Masks are computed during quality assessment even when they are not saved. Include `--save-fgbg` to export foreground and background masks as PNG files for visual inspection.
+Masks are computed during quality assessment even when they are not saved. Include `--save-fgbg` to export foreground and background masks as PNG files for visual inspection. These masks distinguish image foreground from background; they are not tumor or anatomical segmentation labels.
 
 #### Information Extraction
 
 RadQy extracts two main categories of information: **Metadata** and **Quality Measurements**. These are saved for each participant group in a tab-separated file, `results.tsv`.
 
-- **Metadata:** Available information describing the scan and its acquisition, such as manufacturer, magnetic field strength, image dimensions, pixel spacing, and slice thickness. DICOM metadata fields are configured in `backend/config/mri-tags.yaml` or `backend/config/ct-tags.yaml`, selected through `--scantype`. For NIfTI inputs, geometry is read from the image header, while optional JSON sidecars can supply additional metadata. Fields unavailable across the selected input are omitted from the output.
+- **Metadata:** Available information describing the scan and its acquisition, such as manufacturer, magnetic field strength, image dimensions, pixel spacing, and slice thickness. DICOM metadata fields are configured in `backend/config/mri-tags.yaml` or `backend/config/ct-tags.yaml`, selected through `--scantype`. For NIfTI inputs, geometry is read from the image header, while optional JSON sidecars can supply additional metadata. Metadata fields unavailable across the selected input are omitted from the output.
 
-- **Quality Measurements:** Measurements describing image intensity distributions, variation, contrast, and signal-to-noise characteristics. RadQy computes measurements for each selected slice and averages the finite results independently for each participant group. If a measurement has no finite results, its participant-level value is left missing and displayed as `NA` in the frontend.
+- **Quality Measurements:** Measurements describing image intensity distributions, variation, contrast, signal-to-noise characteristics, and texture. RadQy calculates measurements for each selected slice and averages the finite results independently for each participant group. If a measurement has no finite results, its participant-level value is left missing and displayed as `NA` in the frontend.
 
-The output also includes the selected slice count (`NSL`) and `FAIL_FRAC`, which currently counts non-finite metric results across slices. Despite its name, `FAIL_FRAC` is a count rather than a normalized fraction and does not include every type of processing failure.
+The output also includes the selected slice count (`NSL`) and `FAIL_FRAC`, which counts non-finite metric results across slices. Despite its name, `FAIL_FRAC` is a count rather than a normalized fraction and does not include every type of processing failure.
 
 Results are stored in `frontend/Data/<dataset_name>/results.tsv` for further analysis and interactive review.
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h4><span>Metadata and Quality Measurement Reference</span></h4><p><span>The following tables describe the default MRI metadata fields and the quality measurements registered in RadQy. Metadata availability depends on the input format and configuration. CT metadata fields are configured separately in </span><code><span>backend/config/ct-tags.yaml</span></code><span>.</span></p><p><strong><span>Metadata</span></strong></p>
+#### Metadata and Quality Measurement Reference
+
+The following tables describe the default MRI metadata fields and the quality measurements registered in RadQy. Metadata availability depends on the input format and configuration. CT metadata fields are configured separately in `backend/config/ct-tags.yaml`.
+
+##### Metadata
 
 | Field | Description | Units |
 | --- | --- | --- |
@@ -80,12 +83,64 @@ Results are stored in `frontend/Data/<dataset_name>/results.tsv` for further ana
 | `COL` | Number of image columns | Pixels |
 | `VRX` | First in-plane spacing component | mm |
 | `VRY` | Second in-plane spacing component | mm |
-| `VRZ` | DICOM slice thickness or NIfTI through-plane spacing | mm |
+| `VRZ` | DICOM slice thickness or NIfTI through-plane voxel spacing | mm |
 
+##### Quality Measurements
 
-<p><strong><span>Aggregation and implementation notes</span></strong></p><ul><li><p><span>Finite per-slice measurements are averaged independently for each participant group. Missing results appear as </span><code><span>NA</span></code><span> in the frontend.</span></p></li><li><p><code><span>SNR1</span></code><span>, </span><code><span>SNR2</span></code><span>, </span><code><span>SNR4</span></code><span>, </span><code><span>CNR</span></code><span>, </span><code><span>CJV</span></code><span>, and </span><code><span>FBER</span></code><span> use </span><code><span>μF / σF</span></code><span> as a fallback when their background-dependent calculation is unavailable or invalid.</span></p></li><li><p><code><span>CVP</span></code><span> currently uses all supplied foreground values rather than a separately sampled foreground patch.</span></p></li><li><p><span>† The Fourier, wavelet, and GLCM implementations require two-dimensional input. The current processing loop supplies flattened foreground values, so these measurements return missing values through that pipeline.</span></p></li><li><p><code><span>CPP</span></code><span> reshapes flattened foreground values into a single-column array, which does not preserve the original two-dimensional pixel neighborhoods.</span></p></li><li><p><code><span>PSNR</span></code><span> can fail when the foreground and background arrays have incompatible lengths.</span></p></li><li><p><code><span>FAIL_FRAC</span></code><span> does not include skipped image reads, segmentation failures, or metric exceptions.</span></p></li></ul></body></html><!--EndFragment-->
-</body>
-</html>
+RadQy registers 29 per-slice quality measurements and reports `FAIL_FRAC` as an additional processing summary. A registered measurement may return a missing value because of the input data or current implementation limitations.
+
+| Field | Description |
+| --- | --- |
+| `MEAN` | Mean foreground intensity |
+| `RNG` | Range of foreground intensities: maximum minus minimum |
+| `VAR` | Variance of foreground intensities |
+| `CV` | Foreground coefficient of variation, expressed as a percentage |
+| `CPP` | Contrast per pixel based on a Laplacian filter; see the implementation notes below |
+| `PSNR` | Peak signal-to-noise ratio |
+| `SNR1` | Foreground standard deviation divided by background standard deviation |
+| `SNR2` | Mean foreground intensity divided by background standard deviation |
+| `SNR3` | Foreground standard deviation divided by the standard deviation of mean-centered foreground values; generally approximately 1 |
+| `SNR4` | Mean foreground intensity divided by mean background intensity |
+| `CNR` | Foreground/background mean intensity difference divided by background standard deviation |
+| `CVP` | Foreground coefficient of variation; currently calculated from all supplied foreground values |
+| `CJV` | Coefficient of joint variation between foreground and background |
+| `EFC` | Entropy focus criterion |
+| `FBER` | Foreground-to-background energy ratio |
+| `SKW` | Skewness of foreground intensities |
+| `KURT` | Excess kurtosis of foreground intensities |
+| `LFR` | Low-frequency energy ratio † |
+| `HFR` | High-frequency energy ratio † |
+| `SNRF` | Frequency-domain signal-to-noise ratio † |
+| `WCS` | Mean absolute high-frequency Haar wavelet coefficient magnitude † |
+| `WCE` | Sum of squared high-frequency Haar wavelet coefficients † |
+| `WQS` | Fraction of high-frequency Haar wavelet coefficients near zero † |
+| `GLCM_CONTRAST` | Gray-level co-occurrence matrix contrast † |
+| `GLCM_DISS` | Gray-level co-occurrence matrix dissimilarity † |
+| `GLCM_ASM` | Gray-level co-occurrence matrix angular second moment † |
+| `GLCM_ENERGY` | Gray-level co-occurrence matrix energy † |
+| `GLCM_HOMOGENEITY` | Gray-level co-occurrence matrix homogeneity † |
+| `GLCM_CORR` | Gray-level co-occurrence matrix correlation † |
+| `FAIL_FRAC` | Count of non-finite metric results across selected slices; not a normalized fraction |
+
+##### Aggregation and Implementation Notes
+
+- **Participant-level aggregation:** Finite per-slice measurements are averaged independently for each participant group. Different measurements may therefore be averaged over different numbers of slices. Measurements with no finite results appear as `NA` in the frontend.
+
+- **Background-dependent fallbacks:** `SNR1`, `SNR2`, `SNR4`, `CNR`, `CJV`, and `FBER` use the foreground mean divided by the foreground standard deviation (`μF / σF`) as a fallback when their background-dependent calculation is unavailable or invalid. A fallback value does not represent the primary calculation described in the table.
+
+- **Foreground variation:** `CVP` currently uses all supplied foreground values rather than a separately sampled foreground patch.
+
+- **Two-dimensional input requirement (†):** The Fourier, wavelet, and GLCM implementations require two-dimensional image input. The current processing loop supplies flattened foreground values, so these measurements return missing values through that pipeline.
+
+- **Contrast per pixel:** `CPP` reshapes flattened foreground values into a single-column array. This does not preserve the original two-dimensional pixel neighborhoods.
+
+- **Peak signal-to-noise ratio:** `PSNR` can fail when foreground and background arrays have incompatible lengths.
+
+- **SNR3 interpretation:** Mean-centering does not change standard deviation, so the current `SNR3` calculation generally returns approximately 1 when defined.
+
+- **Failure count:** `FAIL_FRAC` does not include skipped image reads, segmentation failures, or metric exceptions. It should not be interpreted as a complete processing-failure rate or a scan-level quality score.
+
+Unusual measurements should be reviewed alongside scan thumbnails, masks, acquisition information, and preprocessing history. A numerical outlier or missing measurement alone does not establish that a scan is unusable.
 
 ### Front-end Visualization
 
@@ -110,9 +165,9 @@ Users can add editable annotation columns, show or hide columns through the **Me
 
 Use **Copy** or **Save** to export results. Save exports visible columns for selected participants, or all participants when none are selected, to Excel when the bundled Excel library is available. Export the table to retain annotations and review changes. 
 <p align="center">
-  <img width="990" height="275" alt="Figure-2-table" src="https://github.com/user-attachments/assets/27e44d51-da4f-49cb-acec-4a321ef3c9d3" />
+  <img width="1220" height="275" alt="Figure-2-table" src="https://github.com/user-attachments/assets/70bbea77-b738-471d-b2b3-575c2256fa0c" />
   <br>
-     <em>Figure 2. RadQy results table for a 129-participant pre-treatment MRI cohort. Participant P16 (Case022) is selected for linked review across the charts, UMAP visualization, and image panel.  </em>
+     <em>Figure 2. RadQy results table for 150 BraTS-PEDs training participants. Participant P1 (BraTS-PED-00030-000) is selected for linked review across the charts, UMAP visualization, and image panel.  </em>
 </p>
 
 #### Charts
@@ -126,9 +181,9 @@ Each line represents one participant, and each vertical axis represents a numeri
 Use this chart to compare measurement profiles, investigate relationships between variables, and identify potential outliers. Participants with similar profiles have overlapping or closely grouped lines. Selected participants are highlighted with darker lines.
 
 <p align="center">
-  <img width="990" height="315" alt="Figure-3-parallel-coordinates" src="https://github.com/user-attachments/assets/07f26131-f227-4f61-86c4-e5404edadae3" />
+  <img width="1220" height="324" alt="Figure-3-parallel-coordinates" src="https://github.com/user-attachments/assets/10541edd-0b0d-461c-89a7-59fcd82d55fe" />
   <br>
-  <em>Figure 3. Parallel coordinate chart showing numeric metadata and quality measurements across 129 participants. The dark highlighted line represents participant P16, selected in Figure 2.</em>
+  <em>Figure 3. Parallel coordinate chart showing numeric metadata and quality measurements across 150 BraTS-PEDs participants. The dark highlighted line represents participant P1, selected in Figure 2..</em>
 </p>
 
 ##### Bar Chart
@@ -140,9 +195,9 @@ Use **Sort by** and the sort-direction control to change the ordering of partici
 Click **Switch to PCP** to return to the parallel coordinate chart.
 
 <p align="center">
-  <img width="990" height="320" alt="Figure-4-bar-chart" src="https://github.com/user-attachments/assets/7b992b68-76b0-426e-ac70-6f3ee263d0ed" />
+  <img width="1220" height="324" alt="Figure-4-bar-chart" src="https://github.com/user-attachments/assets/56f1e121-4317-4251-86f5-f24428078815" />
   <br>
-     <em>Figure 4. Bar chart comparing foreground intensity range (RNG) across 129 participants, sorted by RNG in descending order. The dark highlighted bar represents participant P16.</em>
+     <em>Figure 4. Bar chart comparing foreground intensity range (RNG) across 150 BraTS-PEDs participants, sorted by RNG in descending order. The dark highlighted bar represents participant P1.</em>
 </p>
 
 #### Images and Masks
@@ -154,9 +209,9 @@ Use the **Image**, **FG Mask**, and **BG Mask** buttons to show or hide the orig
 Review the thumbnails alongside the quality measurements to investigate potential artifacts. Inspect the masks to check whether the segmentation separates the intended foreground and background regions.
 
 <p align="center">
-  <img width="750" height="590" alt="Figure-5-images-masks" src="https://github.com/user-attachments/assets/2bd34a22-99cc-473e-847b-6a414590262b" />
+  <img width="1195" height="490" alt="Figure-5-images-and-masks" src="https://github.com/user-attachments/assets/babab463-f80f-416e-8957-4fdfb94e8313" />
   <br>
-  <em>Figure 5. Slice previews for participant P16 (Case022), showing slices 15–22 with the image thumbnail (im), foreground mask (fg), and background mask (bg). Masks were generated using OtsuHull segmentation</em>
+  <em>Figure 5. Sampled T1c slice previews for participant P1 (BraTS-PED-00030-000), showing image thumbnails (im), foreground masks (fg), and background masks (bg). Masks were generated using OtsuHull segmentation and do not represent tumor annotations.</em>
 </p>
 
 #### UMAP
@@ -180,9 +235,9 @@ UMAP can help investigate potential cohort structure and acquisition-related pat
 The current interface provides UMAP rather than t-SNE. Embedding coordinates are computed in the frontend and are not saved in the backend `results.tsv`.
 
 <p align="center">
-  <img width="990" height="362" alt="Figure-6-UMAP" src="https://github.com/user-attachments/assets/c49480c3-c1ea-4c2c-93cc-3eb77c119a28" />
+  <img width="1230" height="425" alt="Figure-6-UMAP" src="https://github.com/user-attachments/assets/5b825f65-82e6-4520-b021-1ae6a9a368d7" />
   <br>
-  <em>Figure 6. Browser-based UMAP visualization of 129 participants. The dark highlighted point represents participant P16. Controls allow adjustment of embedding parameters and exploration of the plot.</em>
+  <em>Figure 6. Browser-based UMAP visualization of 150 BraTS-PEDs participants. The dark highlighted point represents participant P1. Controls allow adjustment of embedding parameters and exploration of the plot.</em>
 </p>
 
 #### Cohort Finder
@@ -207,9 +262,9 @@ These labels support further cohort exploration and can be exported with the res
 Clustering depends on the current UMAP embedding. Changing the input variables or embedding parameters can change the resulting groups. Random initialization and train/test assignment can also produce different results between runs.
 
 <p align="center">
-  <img width="990" height="671" alt="Figure-7-cohort-finder" src="https://github.com/user-attachments/assets/644a0996-ce81-4712-b0bf-6ca359dfb7d3" />
+  <img width="1230" height="718" alt="Figure-7-cohort-finder" src="https://github.com/user-attachments/assets/06e6154c-bd80-4341-849d-5c36820a0880" />
   <br>
-  <em>Figure 7. Cohort Finder results for 129 participants using three clusters and an 80% training assignment within each cluster. Auxiliary columns record cluster membership and train/test assignment. Matching colors link participants in the table and UMAP visualization. This run produced clusters of 45, 32, and 52 participants; assignments may vary between runs.</em>
+  <em>Figure 7. Cohort Finder results for 150 BraTS-PEDs participants using three clusters and an 80% training assignment within each cluster. Auxiliary columns record cluster membership and train/test assignment, with matching colors in the table and UMAP. This run produced clusters of 39, 53, and 58 participants. These exploratory splits are separate from the original BraTS challenge assignments; results may vary between runs.</em>
 </p>
 
 #### AI-Assisted Reporting
@@ -233,9 +288,9 @@ Users can optionally save the API key encrypted on the device using a passphrase
 Reports are based on the available table data, rather than direct inspection of scan images. Review generated statements against the measurements, metadata, and image previews before using them in an analysis or publication.
 
 <p align="center">
-  <img width="990" height="1046" alt="Figure-8-AI-report-and-assistant" src="https://github.com/user-attachments/assets/559c49a0-2fe9-4b1a-b8c7-e065afc9e04e" />
+  <img width="599" height="1171" alt="Figure-8-AI-report-and-assistant" src="https://github.com/user-attachments/assets/4e65cf93-80f9-413d-a14e-f3e41d6af74a" />
   <br>
-  <em>Figure 8. Excerpt from an AI-assisted quality control report for 129 MRI participants, showing the dataset overview, metric summaries, and potential outliers linked to participant records. Generated interpretations require user review.</em>
+  <em>Figure 8. Excerpt from an AI-assisted quality control report for 150 BraTS-PEDs T1c participants, showing the dataset overview, metric summaries, potential outliers linked to participant records, and the QC Assistant interface for follow-up questions. The figure combines two screenshot regions. Generated interpretations require user review.</em>
 </p>
 
 ### User-Specified Settings
@@ -324,3 +379,7 @@ Options can be combined. This example processes every other slice within the mid
 ```bash
 python backend/radqy.py --inputdir "PATH_TO_DATASET" --scantype mri --middle-percent 50 --num-samples 2 --segmenter otsuhull --save-fgbg
 ```
+
+## Dataset attribution
+
+Images adapted from: Fathi Kazerooni, A., et al. (2025). The Brain Tumor Segmentation in Pediatric Magnetic Resonance Imaging (BraTS-PEDs), Version 1. The Cancer Imaging Archive. https://doi.org/10.7937/DX5C-TJ86. Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Changes: participant and sequence selection, slice sampling, RadQy analysis, thumbnail and mask generation, screenshot cropping, and figure assembly. See the collection page for the full dataset author citation
