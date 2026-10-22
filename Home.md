@@ -3,7 +3,7 @@
 - [Properties](#Properties)
 - [Format and Usage](#Format-and-Usage)
 - [How RadQy works](https://github.com/viswanath-lab/RadQy/wiki/How-RadQy-works)
-- [Usage example: RadQy for quality assessment of TCIA data](https://github.com/viswanath-lab/RadQy/wiki/Quality-Assessment-using-MRQy:-An-Example)
+- [Usage example: RadQy for quality assessment of TCIA data](https://github.com/viswanath-lab/RadQy/wiki/Quality-Assessment-Using-RadQy:-A-BraTS%E2%80%90PEDs-Example)
 - [Troubleshooting](#Troubleshooting)
 
 ## Introduction
