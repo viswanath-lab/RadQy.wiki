@@ -101,7 +101,7 @@ Open `http://localhost:8000/frontend/index.html` and use the results-file loadin
 
 ## Verified Output
 
-The example completed with 25 participant rows and 39 selected slices per participant, for a total of 975 selected slices. RadQy generated 975 thumbnails, 975 foreground masks, and 975 background masks. Runtime on the example computer was approximately 1 minute 10 seconds; runtime on other systems will vary. All input volumes were 240 ? 240 ? 155 voxels with 1 mm voxel spacing.
+The example completed with 25 participant rows and 39 selected slices per participant, for a total of 975 selected slices. RadQy generated 975 thumbnails, 975 foreground masks, and 975 background masks. Runtime on the example computer was approximately 1 minute 10 seconds; runtime on other systems will vary. All input volumes were 240 x 240 x 155 voxels with 1 mm voxel spacing.
 
 ## Reviewing the Results
 
