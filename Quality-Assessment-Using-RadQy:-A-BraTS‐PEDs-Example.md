@@ -33,7 +33,9 @@ BraTS_PEDs_T1c_N25/
   ...
 ```
 
-An accompanying preparation script can make these copies and add a minimal JSON sidecar containing the participant ID. The script checks that all 25 scans exist before copying and leaves original files unchanged. Keep `prepare_tutorial.py` and `selected-participants.txt` together, then run:
+Download [prepare_tutorial.py](https://github.com/viswanath-lab/RadQy/blob/master/docs/prepare_tutorial.py) and [selected-participants.txt](https://github.com/viswanath-lab/RadQy/blob/master/docs/selected-participants.txt). On each file page, use **Download raw file** to save it.
+
+Keep both files in the same folder. Open a terminal in that folder, activate your RadQy environment, and run:
 
 ```bash
 python prepare_tutorial.py "PATH_TO_DOWNLOADED_BRATS_PEDS" "PATH_TO/BraTS_PEDs_T1c_N25"
