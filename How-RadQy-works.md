@@ -18,9 +18,9 @@
 RadQy consists of three main components: input, backend processing, and frontend visualization. The Python backend reads imaging data, extracts available metadata, selects slices, computes foreground/background masks and image quality measurements, and exports results. The browser-based frontend supports interactive review of these results through tables, charts, UMAP, and image views, with additional tools for cohort exploration and optional AI-assisted reporting.
 
 <p align="center">
-  <img width="1200" alt="download" src="https://github.com/user-attachments/assets/85c3b1e4-83f1-4878-8bd7-212e70007c87" />
+  <img width="1200" alt="Figure-1-workflow-N129" src="https://github.com/user-attachments/assets/a791f3cb-e4ea-4446-9ec3-4f592fa610f3" />
   <br>
-     <em>Figure 1. RadQy workflow showing imaging inputs, backend processing, and interactive frontend visualization. Dashed arrows indicate optional mask export and AI-assisted reporting.
+     <em>Figure 1. RadQy workflow showing imaging inputs, backend processing, and interactive frontend visualization for a 129-participant pre-treatment MRI cohort. Dashed arrows indicate optional mask export and AI-assisted reporting.
 </em>
 </p>
 
@@ -110,9 +110,9 @@ Users can add editable annotation columns, show or hide columns through the **Me
 
 Use **Copy** or **Save** to export results. Save exports visible columns for selected participants, or all participants when none are selected, to Excel when the bundled Excel library is available. Export the table to retain annotations and review changes. 
 <p align="center">
-  <img width="1004" height="279" alt="RadQy-table" src="https://github.com/user-attachments/assets/356ec49f-2f2c-4f2d-980f-920c54ce3d7b" />
+  <img width="990" height="275" alt="Figure-2-table" src="https://github.com/user-attachments/assets/27e44d51-da4f-49cb-acec-4a321ef3c9d3" />
   <br>
-     <em>Figure 2. RadQy results table displaying participant metadata and quality measurements. Participant P1 is selected for linked review across the charts, UMAP visualization, and image panel.  </em>
+     <em>Figure 2. RadQy results table for a 129-participant pre-treatment MRI cohort. Participant P16 (Case022) is selected for linked review across the charts, UMAP visualization, and image panel.  </em>
 </p>
 
 #### Charts
@@ -126,9 +126,9 @@ Each line represents one participant, and each vertical axis represents a numeri
 Use this chart to compare measurement profiles, investigate relationships between variables, and identify potential outliers. Participants with similar profiles have overlapping or closely grouped lines. Selected participants are highlighted with darker lines.
 
 <p align="center">
-  <img width="970" height="320" alt="RadQy-parallel-coordinates-trimmed" src="https://github.com/user-attachments/assets/397e4623-8162-4010-a62a-5e32adb473fa" />
+  <img width="990" height="315" alt="Figure-3-parallel-coordinates" src="https://github.com/user-attachments/assets/07f26131-f227-4f61-86c4-e5404edadae3" />
   <br>
-  <em>Figure 3. Parallel coordinate chart showing variation across numeric metadata and quality measurements. The dark highlighted line represents participant P1, selected in Figure 2.</em>
+  <em>Figure 3. Parallel coordinate chart showing numeric metadata and quality measurements across 129 participants. The dark highlighted line represents participant P16, selected in Figure 2.</em>
 </p>
 
 ##### Bar Chart
@@ -140,9 +140,9 @@ Use **Sort by** and the sort-direction control to change the ordering of partici
 Click **Switch to PCP** to return to the parallel coordinate chart.
 
 <p align="center">
-  <img width="970" height="320" alt="RadQy-bar-chart-trimmed" src="https://github.com/user-attachments/assets/58db18d2-1447-47dc-9250-da964a5a2afe" />
+  <img width="990" height="320" alt="Figure-4-bar-chart" src="https://github.com/user-attachments/assets/7b992b68-76b0-426e-ac70-6f3ee263d0ed" />
   <br>
-     <em>Figure 4. Bar chart comparing foreground intensity range (RNG) across ten participants, sorted by RNG in descending order.</em>
+     <em>Figure 4. Bar chart comparing foreground intensity range (RNG) across 129 participants, sorted by RNG in descending order. The dark highlighted bar represents participant P16.</em>
 </p>
 
 #### Images and Masks
@@ -154,9 +154,9 @@ Use the **Image**, **FG Mask**, and **BG Mask** buttons to show or hide the orig
 Review the thumbnails alongside the quality measurements to investigate potential artifacts. Inspect the masks to check whether the segmentation separates the intended foreground and background regions.
 
 <p align="center">
-  <img width="1004" height="560" alt="RadQy-image-masks" src="https://github.com/user-attachments/assets/b2be5247-10e7-4db1-901e-66f0f81a2a1a" />
+  <img width="750" height="590" alt="Figure-5-images-masks" src="https://github.com/user-attachments/assets/2bd34a22-99cc-473e-847b-6a414590262b" />
   <br>
-  <em>Figure 5. Slice previews for participant P1, showing the image thumbnail (im), foreground mask (fg), and background mask (bg).</em>
+  <em>Figure 5. Slice previews for participant P16 (Case022), showing slices 15–22 with the image thumbnail (im), foreground mask (fg), and background mask (bg). Masks were generated using OtsuHull segmentation</em>
 </p>
 
 #### UMAP
@@ -180,9 +180,9 @@ UMAP can help investigate potential cohort structure and acquisition-related pat
 The current interface provides UMAP rather than t-SNE. Embedding coordinates are computed in the frontend and are not saved in the backend `results.tsv`.
 
 <p align="center">
-  <img width="1004" height="371" alt="RadQy-UMAP" src="https://github.com/user-attachments/assets/ea86c2d6-69f5-4a10-bd00-08dd83a6703a" />
+  <img width="990" height="362" alt="Figure-6-UMAP" src="https://github.com/user-attachments/assets/c49480c3-c1ea-4c2c-93cc-3eb77c119a28" />
   <br>
-  <em>Figure 6. Browser-based UMAP visualization of ten participants. The dark highlighted point represents participant P1. Controls allow adjustment of embedding parameters and exploration of the plot.</em>
+  <em>Figure 6. Browser-based UMAP visualization of 129 participants. The dark highlighted point represents participant P16. Controls allow adjustment of embedding parameters and exploration of the plot.</em>
 </p>
 
 #### Cohort Finder
@@ -206,6 +206,12 @@ These labels support further cohort exploration and can be exported with the res
 
 Clustering depends on the current UMAP embedding. Changing the input variables or embedding parameters can change the resulting groups. Random initialization and train/test assignment can also produce different results between runs.
 
+<p align="center">
+  <img width="990" height="671" alt="Figure-7-cohort-finder" src="https://github.com/user-attachments/assets/644a0996-ce81-4712-b0bf-6ca359dfb7d3" />
+  <br>
+  <em>Figure 7. Cohort Finder results for 129 participants using three clusters and an 80% training assignment within each cluster. Auxiliary columns record cluster membership and train/test assignment. Matching colors link participants in the table and UMAP visualization. This run produced clusters of 45, 32, and 52 participants; assignments may vary between runs.</em>
+</p>
+
 #### AI-Assisted Reporting
 
 RadQy provides optional AI-assisted reporting to summarize the loaded dataset and answer questions about its metadata and quality measurements.
@@ -227,9 +233,9 @@ Users can optionally save the API key encrypted on the device using a passphrase
 Reports are based on the available table data, rather than direct inspection of scan images. Review generated statements against the measurements, metadata, and image previews before using them in an analysis or publication.
 
 <p align="center">
-  <img width="525" height="380" alt="RadQy-AI-report-setup-trimmed" src="https://github.com/user-attachments/assets/cdc15a8c-a483-4e09-a370-ad8d490595c8" />
+  <img width="990" height="1046" alt="Figure-8-AI-report-and-assistant" src="https://github.com/user-attachments/assets/559c49a0-2fe9-4b1a-b8c7-e065afc9e04e" />
   <br>
-  <em>Figure 8. AI-assisted reporting setup, including report type, OpenAI API key entry, and optional encrypted key storage.</em>
+  <em>Figure 8. Excerpt from an AI-assisted quality control report for 129 MRI participants, showing the dataset overview, metric summaries, and potential outliers linked to participant records. Generated interpretations require user review.</em>
 </p>
 
 ### User-Specified Settings
